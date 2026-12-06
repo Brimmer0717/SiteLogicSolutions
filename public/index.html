@@ -150,10 +150,9 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
 {
 const WORKS=[
  {slug:"field-team-takeoff",title:"Field Team Takeoff",sum:"A field app for foremen: quantity takeoffs, production tracking, manpower and materials in one place.",promo:"field-team-takeoff-promo.mp4",poster:"takeoff-poster.jpg",cta:"Get it for your crew →"},
- {slug:"dock-scheduler",title:"Dock Scheduler",sum:"Self-serve loading dock booking for a data center build, where subs reserve their own delivery times."},
+ {slug:"sitelogic",title:"SiteLogic",sum:"A live 3D logistics board built from the site plan: trades book deliveries, closures and crane picks, the GC approves, trucks follow the haul routes.",promo:"sitelogic-promo-narrated.mp4",poster:"sitelogic-poster.jpg",cta:"Set it up on your job →"},
  {slug:"delivery-board",title:"Delivery Board",sum:"An internal board for a manufacturer’s delivery schedules and budgets on data center projects."},
- {slug:"takeoff-course",title:"Bluebeam Takeoff Course",sum:"An AI-taught course that walks foremen through quantity takeoffs in Bluebeam."},
- {slug:"sitelogic",title:"SiteLogic",sum:"A live 3D logistics board built from the site plan: trades book deliveries, closures and crane picks, the GC approves, trucks follow the haul routes.",promo:"sitelogic-promo-narrated.mp4",poster:"sitelogic-poster.jpg",cta:"Set it up on your job →"}
+ {slug:"takeoff-course",title:"Bluebeam Takeoff Course",sum:"An AI-taught course that walks foremen through quantity takeoffs in Bluebeam."}
 ];
 const TOTAL=5.6, S={ribbon:[0.5,2.6],grid:[2.6,3.4],blinds:[4.4,5.0],final:[4.9,5.5],heroOut:[1.5,2.4]};
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -181,10 +180,9 @@ const DRAW=[
   c.strokeStyle="#2b3034";c.lineWidth=7;c.strokeRect(400,150,700,500);c.beginPath();c.moveTo(700,150);c.lineTo(700,450);c.lineTo(1100,450);c.moveTo(400,380);c.lineTo(600,380);c.stroke();
   c.strokeStyle="#e7480d";c.lineWidth=6;c.setLineDash([]);c.beginPath();c.moveTo(400,150);c.lineTo(700,150);c.lineTo(700,450);c.stroke();[[400,150],[700,150],[700,450]].forEach(([x,y])=>{c.fillStyle="#e7480d";c.beginPath();c.arc(x,y,10,0,7);c.fill()});
   c.fillStyle="#e7480d";rr(c,720,270,170,44,8);c.fill();txt(c,"612 lf · 10' wall",734,299,18,"#fff",500)},
- c=>{chrome(c,"#f3f4f5","#e3e5e7");txt(c,"Loading Dock",40,118,40,"#14181b",500);txt(c,"Book a delivery window",40,152,20,"#6b747b");
-  const days=["Mon","Tue","Wed","Thu","Fri"],x0=140,y0=200,cw=200,rh=62;days.forEach((d,i)=>txt(c,d,x0+i*cw+12,y0-14,18,"#6b747b",500));
-  for(let r=0;r<8;r++){txt(c,(6+r)+":00",40,y0+r*rh+38,17,"#6b747b");for(let i=0;i<5;i++){c.fillStyle="#fff";rr(c,x0+i*cw+4,y0+r*rh+4,cw-8,rh-8,8);c.fill()}}
-  [[0,1,2,"Drywall · 2 trucks","#e7480d"],[1,3,1,"Steel delivery","#2b3034"],[2,0,2,"Electrical gear","#2b3034"],[3,4,3,"Mechanical units","#e7480d"],[4,1,1,"Concrete","#2b3034"],[2,5,2,"Glazing","#e7480d"]].forEach(([d,r,n,t,k])=>{c.fillStyle=k;rr(c,x0+d*cw+4,y0+r*rh+4,cw-8,rh*n-8,8);c.fill();txt(c,t,x0+d*cw+16,y0+r*rh+34,16,"#fff",500)})},
+ c=>{if(POSTER2.naturalWidth){c.drawImage(POSTER2,0,0,PW,PH);return}c.fillStyle="#2b3034";c.fillRect(0,0,PW,PH);c.fillStyle="#fff";rr(c,80,160,1040,400,12);c.fill();
+  c.strokeStyle="#16181b";c.lineWidth=5;c.strokeRect(200,210,800,250);c.fillStyle="#d9262b88";c.fillRect(520,480,90,34);c.strokeStyle="#1f5fd6";c.setLineDash([22,14]);c.lineWidth=6;c.beginPath();c.moveTo(80,500);c.lineTo(560,497);c.stroke();c.setLineDash([]);
+  c.strokeStyle="#d9262b";c.lineWidth=3;c.beginPath();c.arc(640,360,190,0,7);c.stroke();txt(c,"SiteLogic",80,110,52,"#fff",500)},
  c=>{chrome(c,"#101417","#0a0d0f");txt(c,"Delivery Board",40,118,38,"#fff",500);txt(c,"Manufacturing division · this month",40,152,19,"#8e959b");
   [["Budget used","68%"],["Shipments","42"],["On time","95%"]].forEach(([a,b],i)=>{c.fillStyle="#1d2327";rr(c,40+i*300,186,280,120,14);c.fill();txt(c,a,64,226,17,"#8e959b");txt(c,b,64+0,284,46,i==0?"#e7480d":"#fff",500);c.translate(300,0)});c.setTransform(1,0,0,1,0,0);
   c.fillStyle="#1d2327";rr(c,40,186,0,0,0);
@@ -196,10 +194,7 @@ const DRAW=[
   txt(c,"Bluebeam Takeoff",60,140,58,"#fff",500);txt(c,"for Foremen",60,206,58,"#ffffffaa",400);
   ["1  Reading the sheet set","2  Scale and calibration","3  Linear and area tools","4  Counts and markups","5  Exporting quantities"].forEach((t,i)=>{c.fillStyle=i==2?"#e7480d":"#ffffff14";rr(c,60,262+i*78,460,62,10);c.fill();txt(c,t,84,302+i*78,21,"#fff",i==2?500:400)});
   c.fillStyle="#0a2a4a";rr(c,600,262,540,380,16);c.fill();c.strokeStyle="#9cc6ff";c.lineWidth=3;c.strokeRect(660,320,420,260);c.beginPath();c.moveTo(870,320);c.lineTo(870,450);c.lineTo(1080,450);c.stroke();
-  c.fillStyle="#e7480d";c.beginPath();c.arc(870,450,44,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.moveTo(857,428);c.lineTo(857,472);c.lineTo(893,450);c.fill()},
- c=>{if(POSTER2.naturalWidth){c.drawImage(POSTER2,0,0,PW,PH);return}c.fillStyle="#2b3034";c.fillRect(0,0,PW,PH);c.fillStyle="#fff";rr(c,80,160,1040,400,12);c.fill();
-  c.strokeStyle="#16181b";c.lineWidth=5;c.strokeRect(200,210,800,250);c.fillStyle="#d9262b88";c.fillRect(520,480,90,34);c.strokeStyle="#1f5fd6";c.setLineDash([22,14]);c.lineWidth=6;c.beginPath();c.moveTo(80,500);c.lineTo(560,497);c.stroke();c.setLineDash([]);
-  c.strokeStyle="#d9262b";c.lineWidth=3;c.beginPath();c.arc(640,360,190,0,7);c.stroke();txt(c,"SiteLogic",80,110,52,"#fff",500)}
+  c.fillStyle="#e7480d";c.beginPath();c.arc(870,450,44,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.moveTo(857,428);c.lineTo(857,472);c.lineTo(893,450);c.fill()}
 ];
 
 /* ---------- three ---------- */
@@ -265,8 +260,10 @@ $("promoX").addEventListener("click",closePromo);
 promo.addEventListener("click",e=>{if(e.target===promo)closePromo()});
 $("promoTalk").addEventListener("click",e=>{e.preventDefault();closePromo();scrollTo({top:SCROLL*innerHeight,behavior:reduced?"auto":"smooth"})});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&promo.classList.contains("on"))closePromo()});
-addEventListener("click",e=>{if(hovered!=null&&WORKS[hovered].promo&&!promo.classList.contains("on")&&!(e.target instanceof Element&&e.target.closest("a,button,.promo")))openPromo(hovered)});
-$("capA").addEventListener("click",e=>{e.preventDefault();if(WORKS[shown]?.promo)openPromo(shown);else if(wild<0)wild=0});
+/* a promo first sends the cards wild (the sphere whips up behind the grid), then the video opens at the peak */
+let promoWait=0;function playPromo(i){if(promoWait||promo.classList.contains("on"))return;if(wild<0)wild=0;if(reduced){openPromo(i);return}promoWait=setTimeout(()=>{promoWait=0;openPromo(i)},1600)}
+addEventListener("click",e=>{if(hovered!=null&&WORKS[hovered].promo&&!promo.classList.contains("on")&&!(e.target instanceof Element&&e.target.closest("a,button,.promo")))playPromo(hovered)});
+$("capA").addEventListener("click",e=>{e.preventDefault();if(WORKS[shown]?.promo)playPromo(shown);else if(wild<0)wild=0});
 let gridT=0,sv=0,t0=performance.now(),last=t0,hovered=null,shown=-1,prevM=null,ab=0,abx=0;
 const tmpM=new THREE.Matrix4(),X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
 function setCap(i){if(i===hovered)return;hovered=i;document.body.style.cursor=i==null?"":"pointer";
@@ -335,7 +332,7 @@ settled=tq>=1;
 }
 requestAnimationFrame(frame);
 POSTER.onload=()=>{const t=textures[0],c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);DRAW[0](c);t.needsUpdate=true};
-POSTER2.onload=()=>{const t=textures[4],c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);DRAW[4](c);t.needsUpdate=true};
+POSTER2.onload=()=>{const t=textures[1],c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);DRAW[1](c);t.needsUpdate=true};
 (document.fonts?Promise.all([document.fonts.load('400 20px "Geist"'),document.fonts.load('500 20px "Geist"'),document.fonts.load('400 20px "Instrument Serif"')]).catch(()=>{}):Promise.resolve()).then(()=>{textures.forEach((t,i)=>{const c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,PW,PH);DRAW[i](c);t.needsUpdate=true});enter()});
 setTimeout(enter,2500);
 }
