@@ -87,6 +87,15 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
 .promo.tall figure{width:min(100%,calc((100svh - 140px)*9/16),460px)}
 .promo.tall video{aspect-ratio:9/16}
 @media(max-width:480px){#workBtn{display:none}}
+.lang{display:inline-flex;height:var(--pill);border-radius:calc(var(--pill)/2);border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);padding:3px;gap:2px}
+.lang button{border-radius:999px;padding:0 calc(var(--u)*11);min-width:calc(var(--pill) - 6px);font-size:max(12px,calc(var(--u)*14));font-weight:500;letter-spacing:.02em;color:var(--dim);transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:480px){.acts{gap:5px}.acts .pill{padding:0 12px}.wm{display:none}}
+@media(max-width:360px){#introBtn{display:none}}
+html[lang="es"] .lead{font-size:calc(var(--u)*64)}
+html[lang="es"] .sub{width:calc(var(--u)*290)}
+@media(orientation:portrait){html[lang="es"] .lead{font-size:calc(var(--u)*29)}}
 .promo figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:max(14px,calc(var(--u)*18));letter-spacing:-.03em}
 .vwrap{position:relative}
 .langpick{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;background:color-mix(in srgb,#0d0f11 55%,transparent);border-radius:12px}
@@ -110,16 +119,17 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
     <span class="wm">SiteLogic<small>Systems</small></span>
   </a>
   <div class="acts">
-    <a class="pill outline" href="#intro" id="introBtn">▶ Meet us</a>
-    <a class="pill accent" href="#contact" id="talk">Let’s talk</a>
-    <a class="pill inkp" href="#work" id="workBtn">Work</a>
+    <div class="lang" role="group" aria-label="Language · Idioma"><button type="button" data-sl="en" aria-pressed="true" title="English">EN</button><button type="button" data-sl="es" aria-pressed="false" title="Español">ES</button></div>
+    <a class="pill outline" href="#intro" id="introBtn" data-t="meet">▶ Meet us</a>
+    <a class="pill accent" href="#contact" id="talk" data-t="talk">Let’s talk</a>
+    <a class="pill inkp" href="#work" id="workBtn" data-t="work">Work</a>
   </div>
 </header>
 
 <main class="stage">
-  <h1 class="line l1" id="l1" aria-label="We build better flow">We <i>build</i></h1>
-  <p class="line l2" id="l2" aria-hidden="true">Better <i>flow</i></p>
-  <p class="sub" id="sub">AI-built workflow tools for construction trades: takeoffs, scheduling, production tracking.</p>
+  <h1 class="line l1" id="l1" aria-label="We build better flow" data-h="l1">We <i>build</i></h1>
+  <p class="line l2" id="l2" aria-hidden="true" data-h="l2">Better <i>flow</i></p>
+  <p class="sub" id="sub" data-t="sub">AI-built workflow tools for construction trades: takeoffs, scheduling, production tracking.</p>
   <canvas id="gl"></canvas>
   <div class="cap" id="cap" aria-live="polite">
     <div class="t"><b id="capI">[01]</b><span id="capN"></span></div>
@@ -127,27 +137,27 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
     <a class="pill inkp" id="capA" href="#work">→ See project</a>
   </div>
   <footer class="foot" id="foot">
-    <p class="note">We build custom tools for small trade businesses, shaped around how your crews already work: the takeoff, the schedule, the tracker.</p>
+    <p class="note" data-t="note">We build custom tools for small trade businesses, shaped around how your crews already work: the takeoff, the schedule, the tracker.</p>
     <div class="svc">
-      <span>What we build:</span>
-      <div><span class="pill outline">→ Takeoff</span><span class="pill outline">→ Site logistics</span><span class="pill outline">→ Scheduling</span><span class="pill outline">→ Tracking</span><span class="pill outline">→ Websites</span><span class="pill outline">→ Dashboards</span><span class="pill outline">→ Consulting</span></div>
+      <span data-t="svcT">What we build:</span>
+      <div><span class="pill outline" data-t="svc0">→ Takeoff</span><span class="pill outline" data-t="svc1">→ Site logistics</span><span class="pill outline" data-t="svc2">→ Scheduling</span><span class="pill outline" data-t="svc3">→ Tracking</span><span class="pill outline" data-t="svc4">→ Websites</span><span class="pill outline" data-t="svc5">→ Dashboards</span><span class="pill outline" data-t="svc6">→ Consulting</span></div>
     </div>
   </footer>
   <div class="blinds" id="blinds"></div>
   <section class="final" id="final">
     <div class="crumb">
-      <span><em>*</em>&nbsp;&nbsp; About SiteLogic / Our approach</span>
-      <p>Built by a construction pro who teaches blueprint reading and takeoff, so every tool speaks your crew’s language.</p>
+      <span><em>*</em>&nbsp;&nbsp; <span data-t="crumb">About SiteLogic / Our approach</span></span>
+      <p data-t="crumbP">Built by a construction pro who teaches blueprint reading and takeoff, so every tool speaks your crew’s language.</p>
     </div>
-    <h2 class="lead"><span class="ph" id="ph">Downtime is money.</span> We build workflow tools for the trades, from takeoff to the loading dock, so crews spend less time on paperwork and more time building.</h2>
+    <h2 class="lead"><span class="ph" id="ph" data-t="ph">Downtime is money.</span> <span data-t="lead">We build workflow tools for the trades, from takeoff to the loading dock, so crews spend less time on paperwork and more time building.</span></h2>
     <div class="cta" id="contact">
-      <a class="pill accent" href="#contact">Let’s talk →</a>
+      <a class="pill accent" href="#contact" data-t="talkA">Let’s talk →</a>
       <div class="reach"><a href="tel:+13854633391">(385) 463-3391</a><a href="mailto:SiteLogicSolutions@outlook.com">SiteLogicSolutions@outlook.com</a></div>
     </div>
   </section>
 </main>
 <div class="promo" id="promo" role="dialog" aria-modal="true" aria-label="Field Team Takeoff promo">
-  <button class="pill inkp x" id="promoX">Close ✕</button>
+  <button class="pill inkp x" id="promoX" data-t="close">Close ✕</button>
   <figure>
     <div class="vwrap">
       <video id="promoV" src="field-team-takeoff-promo.mp4" poster="takeoff-poster.jpg" controls playsinline preload="metadata"></video>
@@ -167,12 +177,14 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
 const WORKS=[
  {slug:"field-team-takeoff",title:"Field Team Takeoff",sum:"A field app for foremen: quantity takeoffs, production tracking, manpower and materials in one place.",promo:"field-team-takeoff-promo.mp4",poster:"takeoff-poster.jpg",cta:"Get it for your crew →",
     langs:{en:{promo:"field-team-takeoff-promo.mp4",poster:"takeoff-poster.jpg",title:"Field Team Takeoff",cta:"Get it for your crew →"},
-           es:{promo:"field-team-takeoff-promo-es.mp4",poster:"takeoff-poster-es.jpg",title:"Field Team Takeoff",cta:"Consíguelo para tu cuadrilla →"}}},
+           es:{promo:"field-team-takeoff-promo-es.mp4",poster:"takeoff-poster-es.jpg",title:"Field Team Takeoff",cta:"Consígala para su cuadrilla →"}},
+    es:{title:"Field Team Takeoff",sum:"Una app de campo para capataces: cuantificación, seguimiento de producción, personal y materiales en un solo lugar."}},
  {slug:"sitelogic",title:"SiteLogic",sum:"A live 3D logistics board built from the site plan: trades book deliveries, closures and crane picks, the GC approves, trucks follow the haul routes.",promo:"sitelogic-promo-music.mp4",poster:"sitelogic-poster.jpg",cta:"Set it up on your job →",
   langs:{en:{promo:"sitelogic-promo-music.mp4",poster:"sitelogic-poster.jpg",title:"SiteLogic",cta:"Set it up on your job →"},
-         es:{promo:"sitelogic-promo-es-v2.mp4",poster:"sitelogic-poster-es-v2.jpg",title:"SiteLogic",cta:"Configúrelo en su obra →"}}},
- {slug:"delivery-board",title:"Delivery Board",sum:"An internal board for a manufacturer’s delivery schedules and budgets on data center projects."},
- {slug:"takeoff-course",title:"Bluebeam Takeoff Course",sum:"An AI-taught course that walks foremen through quantity takeoffs in Bluebeam."}
+         es:{promo:"sitelogic-promo-es-v2.mp4",poster:"sitelogic-poster-es-v2.jpg",title:"SiteLogic",cta:"Configúrelo en su obra →"}},
+  es:{title:"SiteLogic",sum:"Un tablero logístico 3D en vivo, creado a partir del plano de obra: los oficios reservan entregas, cierres y maniobras de grúa, el contratista general aprueba y los camiones siguen las rutas de acarreo."}},
+ {slug:"delivery-board",title:"Delivery Board",sum:"An internal board for a manufacturer’s delivery schedules and budgets on data center projects.",es:{title:"Tablero de Entregas",sum:"Un tablero interno para los programas de entrega y presupuestos de un fabricante en proyectos de centros de datos."}},
+ {slug:"takeoff-course",title:"Bluebeam Takeoff Course",sum:"An AI-taught course that walks foremen through quantity takeoffs in Bluebeam.",es:{title:"Curso de Cuantificación en Bluebeam",sum:"Un curso impartido por IA que guía a los capataces, paso a paso, en la cuantificación de obra con Bluebeam."}}
 ];
 const TOTAL=5.6, S={ribbon:[0.5,2.6],grid:[2.6,3.4],blinds:[4.4,5.0],final:[4.9,5.5],heroOut:[1.5,2.4]};
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -189,30 +201,32 @@ $("talk").addEventListener("click",e=>{e.preventDefault();scrollTo({top:SCROLL*i
 
 /* ---------- project posters, drawn ---------- */
 const PW=1200,PH=750;const POSTER=new Image();POSTER.src="takeoff-poster.jpg";const POSTER2=new Image();POSTER2.src="sitelogic-poster.jpg";
+const POSTER_ES=new Image();POSTER_ES.src="takeoff-poster-es.jpg";const POSTER2_ES=new Image();POSTER2_ES.src="sitelogic-poster-es-v2.jpg";
+let LANG="en";const L=(en,es)=>LANG==="es"?es:en;
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
 function txt(c,t,x,y,size,col,w=400,f="Geist"){c.font=`${w} ${size}px ${f}, sans-serif`;c.fillStyle=col;c.fillText(t,x,y)}
 function chrome(c,bg,bar){c.fillStyle=bg;c.fillRect(0,0,PW,PH);c.fillStyle=bar;c.fillRect(0,0,PW,54);["#ff5f57","#febc2e","#28c840"].forEach((k,i)=>{c.fillStyle=k;c.beginPath();c.arc(30+i*24,27,7,0,7);c.fill()})}
 const DRAW=[
- c=>{if(POSTER.naturalWidth){c.drawImage(POSTER,0,0,PW,PH);return}chrome(c,"#14181b","#0d1012");c.fillStyle="#1c2226";c.fillRect(0,54,300,PH);txt(c,"Field Team Takeoff",28,104,24,"#fff",500);
+ c=>{const P=LANG==="es"&&POSTER_ES.naturalWidth?POSTER_ES:POSTER;if(P.naturalWidth){c.drawImage(P,0,0,PW,PH);return}chrome(c,"#14181b","#0d1012");c.fillStyle="#1c2226";c.fillRect(0,54,300,PH);txt(c,"Field Team Takeoff",28,104,24,"#fff",500);
   ["Takeoff","Production","Manpower","Materials"].forEach((t,i)=>{if(!i){c.fillStyle="#e7480d22";rr(c,16,130,268,46,10);c.fill()}txt(c,t,32,161+i*56,19,i?"#9aa3a9":"#e7480d")});
   [["Drywall","4,820 sf"],["Metal stud","1,260 lf"],["Corner bead","388 lf"]].forEach(([a,b],i)=>{txt(c,a,32,420+i*62,17,"#9aa3a9");txt(c,b,190,420+i*62,17,"#fff",500)});
   c.fillStyle="#eef1f2";c.fillRect(330,84,840,636);c.strokeStyle="#9fb2bf";c.lineWidth=1;for(let x=330;x<1170;x+=40){c.beginPath();c.moveTo(x,84);c.lineTo(x,720);c.stroke()}for(let y=84;y<720;y+=40){c.beginPath();c.moveTo(330,y);c.lineTo(1170,y);c.stroke()}
   c.strokeStyle="#2b3034";c.lineWidth=7;c.strokeRect(400,150,700,500);c.beginPath();c.moveTo(700,150);c.lineTo(700,450);c.lineTo(1100,450);c.moveTo(400,380);c.lineTo(600,380);c.stroke();
   c.strokeStyle="#e7480d";c.lineWidth=6;c.setLineDash([]);c.beginPath();c.moveTo(400,150);c.lineTo(700,150);c.lineTo(700,450);c.stroke();[[400,150],[700,150],[700,450]].forEach(([x,y])=>{c.fillStyle="#e7480d";c.beginPath();c.arc(x,y,10,0,7);c.fill()});
   c.fillStyle="#e7480d";rr(c,720,270,170,44,8);c.fill();txt(c,"612 lf · 10' wall",734,299,18,"#fff",500)},
- c=>{if(POSTER2.naturalWidth){c.drawImage(POSTER2,0,0,PW,PH);return}c.fillStyle="#2b3034";c.fillRect(0,0,PW,PH);c.fillStyle="#fff";rr(c,80,160,1040,400,12);c.fill();
+ c=>{const P2=LANG==="es"&&POSTER2_ES.naturalWidth?POSTER2_ES:POSTER2;if(P2.naturalWidth){c.drawImage(P2,0,0,PW,PH);return}c.fillStyle="#2b3034";c.fillRect(0,0,PW,PH);c.fillStyle="#fff";rr(c,80,160,1040,400,12);c.fill();
   c.strokeStyle="#16181b";c.lineWidth=5;c.strokeRect(200,210,800,250);c.fillStyle="#d9262b88";c.fillRect(520,480,90,34);c.strokeStyle="#1f5fd6";c.setLineDash([22,14]);c.lineWidth=6;c.beginPath();c.moveTo(80,500);c.lineTo(560,497);c.stroke();c.setLineDash([]);
   c.strokeStyle="#d9262b";c.lineWidth=3;c.beginPath();c.arc(640,360,190,0,7);c.stroke();txt(c,"SiteLogic",80,110,52,"#fff",500)},
- c=>{chrome(c,"#101417","#0a0d0f");txt(c,"Delivery Board",40,118,38,"#fff",500);txt(c,"Manufacturing division · this month",40,152,19,"#8e959b");
-  [["Budget used","68%"],["Shipments","42"],["On time","95%"]].forEach(([a,b],i)=>{c.fillStyle="#1d2327";rr(c,40+i*300,186,280,120,14);c.fill();txt(c,a,64,226,17,"#8e959b");txt(c,b,64+0,284,46,i==0?"#e7480d":"#fff",500);c.translate(300,0)});c.setTransform(1,0,0,1,0,0);
+ c=>{chrome(c,"#101417","#0a0d0f");txt(c,L("Delivery Board","Tablero de Entregas"),40,118,38,"#fff",500);txt(c,L("Manufacturing division · this month","División de manufactura · este mes"),40,152,19,"#8e959b");
+  [[L("Budget used","Presupuesto usado"),"68%"],[L("Shipments","Envíos"),"42"],[L("On time","A tiempo"),"95%"]].forEach(([a,b],i)=>{c.fillStyle="#1d2327";rr(c,40+i*300,186,280,120,14);c.fill();txt(c,a,64,226,17,"#8e959b");txt(c,b,64+0,284,46,i==0?"#e7480d":"#fff",500);c.translate(300,0)});c.setTransform(1,0,0,1,0,0);
   c.fillStyle="#1d2327";rr(c,40,186,0,0,0);
-  const rows=[["Containment panels","Bldg A","Mar 4","Shipped"],["Modular skids","Bldg B","Mar 6","Loading"],["Wall system L2","Bldg A","Mar 9","Scheduled"],["Hot aisle doors","Bldg C","Mar 11","Scheduled"],["Wall system L3","Bldg A","Mar 14","Hold"]];
-  ["Item","Site","Date","Status"].forEach((h,i)=>txt(c,h,40+[0,420,620,820][i],360,16,"#8e959b",500));
-  rows.forEach((r,j)=>{c.fillStyle=j%2?"#14191c":"#192024";c.fillRect(30,380+j*66,1140,60);r.forEach((v,i)=>txt(c,v,40+[0,420,620,820][i],418+j*66,19,i==3&&v=="Hold"?"#e7480d":"#e8e9ea",i==0?500:400))});
-  c.fillStyle="#1d2327";rr(c,960,186,200,120,14);c.fill();c.fillStyle="#e7480d";c.fillRect(980,270,160*0.68,10);c.fillStyle="#3a4247";c.fillRect(980+160*.68,270,160*.32,10);txt(c,"Q1 budget",980,226,17,"#8e959b")},
+  const rows=LANG==="es"?[["Paneles de contención","Edif. A","4 mar","Enviado"],["Patines modulares","Edif. B","6 mar","Cargando"],["Sistema de muros N2","Edif. A","9 mar","Programado"],["Puertas pasillo caliente","Edif. C","11 mar","Programado"],["Sistema de muros N3","Edif. A","14 mar","En espera"]]:[["Containment panels","Bldg A","Mar 4","Shipped"],["Modular skids","Bldg B","Mar 6","Loading"],["Wall system L2","Bldg A","Mar 9","Scheduled"],["Hot aisle doors","Bldg C","Mar 11","Scheduled"],["Wall system L3","Bldg A","Mar 14","Hold"]];
+  (LANG==="es"?["Artículo","Obra","Fecha","Estado"]:["Item","Site","Date","Status"]).forEach((h,i)=>txt(c,h,40+[0,420,620,820][i],360,16,"#8e959b",500));
+  rows.forEach((r,j)=>{c.fillStyle=j%2?"#14191c":"#192024";c.fillRect(30,380+j*66,1140,60);r.forEach((v,i)=>txt(c,v,40+[0,420,620,820][i],418+j*66,19,i==3&&(v=="Hold"||v=="En espera")?"#e7480d":"#e8e9ea",i==0?500:400))});
+  c.fillStyle="#1d2327";rr(c,960,186,200,120,14);c.fill();c.fillStyle="#e7480d";c.fillRect(980,270,160*0.68,10);c.fillStyle="#3a4247";c.fillRect(980+160*.68,270,160*.32,10);txt(c,L("Q1 budget","Presupuesto T1"),980,226,17,"#8e959b")},
  c=>{c.fillStyle="#0f3a66";c.fillRect(0,0,PW,PH);c.strokeStyle="#ffffff22";for(let x=0;x<PW;x+=30){c.beginPath();c.moveTo(x,0);c.lineTo(x,PH);c.stroke()}for(let y=0;y<PH;y+=30){c.beginPath();c.moveTo(0,y);c.lineTo(PW,y);c.stroke()}
-  txt(c,"Bluebeam Takeoff",60,140,58,"#fff",500);txt(c,"for Foremen",60,206,58,"#ffffffaa",400);
-  ["1  Reading the sheet set","2  Scale and calibration","3  Linear and area tools","4  Counts and markups","5  Exporting quantities"].forEach((t,i)=>{c.fillStyle=i==2?"#e7480d":"#ffffff14";rr(c,60,262+i*78,460,62,10);c.fill();txt(c,t,84,302+i*78,21,"#fff",i==2?500:400)});
+  if(LANG==="es"){txt(c,"Cuantificación",60,140,58,"#fff",500);txt(c,"en Bluebeam",60,206,58,"#ffffffaa",400)}else{txt(c,"Bluebeam Takeoff",60,140,58,"#fff",500);txt(c,"for Foremen",60,206,58,"#ffffffaa",400)}
+  (LANG==="es"?["1  Lectura del juego de planos","2  Escala y calibración","3  Herramientas lineales y de área","4  Conteos y marcas","5  Exportar cantidades"]:["1  Reading the sheet set","2  Scale and calibration","3  Linear and area tools","4  Counts and markups","5  Exporting quantities"]).forEach((t,i)=>{c.fillStyle=i==2?"#e7480d":"#ffffff14";rr(c,60,262+i*78,460,62,10);c.fill();txt(c,t,84,302+i*78,21,"#fff",i==2?500:400)});
   c.fillStyle="#0a2a4a";rr(c,600,262,540,380,16);c.fill();c.strokeStyle="#9cc6ff";c.lineWidth=3;c.strokeRect(660,320,420,260);c.beginPath();c.moveTo(870,320);c.lineTo(870,450);c.lineTo(1080,450);c.stroke();
   c.fillStyle="#e7480d";c.beginPath();c.arc(870,450,44,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.moveTo(857,428);c.lineTo(857,472);c.lineTo(893,450);c.fill()}
 ];
@@ -231,7 +245,9 @@ gl_Position=projectionMatrix*modelViewMatrix*vec4(position.xy,position.z+z/max(1
 const FS=`uniform sampler2D uMap;uniform float uOp;varying vec2 vUv;varying float vShade;
 void main(){vec2 uv=gl_FrontFacing?vUv:vec2(1.-vUv.x,vUv.y);gl_FragColor=vec4(texture2D(uMap,uv).rgb*vShade,uOp);}`;
 const geo=new THREE.PlaneGeometry(1,1,40,25);
-const textures=DRAW.map(d=>{const cv=document.createElement("canvas");cv.width=PW;cv.height=PH;d(cv.getContext("2d"));const t=new THREE.CanvasTexture(cv);t.anisotropy=8;return t});
+const CVS=[];const textures=DRAW.map(d=>{const cv=document.createElement("canvas");cv.width=PW;cv.height=PH;d(cv.getContext("2d"));CVS.push(cv);const t=new THREE.CanvasTexture(cv);t.anisotropy=8;return t});
+function redrawCards(){DRAW.forEach((d,i)=>{const c=CVS[i].getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,PW,PH);d(c);textures[i].needsUpdate=true})}
+[POSTER,POSTER2,POSTER_ES,POSTER2_ES].forEach(im=>im.addEventListener("load",()=>redrawCards()));
 const cards=textures.map((t,i)=>{const m=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,side:THREE.DoubleSide,transparent:true,
  uniforms:{uMap:{value:t},uTime:{value:i*1.7},uWind:{value:0},uHover:{value:0},uTouch:{value:new THREE.Vector2(.5,.5)},uSize:{value:new THREE.Vector2(100,62)},uOp:{value:1}}});
  const mesh=new THREE.Mesh(geo,m);mesh.frustumCulled=false;scene.add(mesh);return {mesh,m,hov:0,i}});
@@ -280,8 +296,24 @@ const INTRO={title:"Meet SiteLogic Systems",promo:"sitelogic-intro-v2.mp4",poste
         es:{promo:"sitelogic-intro-es.mp4",poster:"sitelogic-intro-poster-es.jpg",title:"Conozca SiteLogic Systems",cta:"Hablemos →",tall:true}}};
 /* the intro asks English or Español first; the pick loads that version and plays it */
 let langFor=INTRO;
+const TXT={es:{meet:"▶ Conózcanos",talk:"Hablemos",work:"Proyectos",sub:"Herramientas con IA para los oficios de la construcción: cuantificación, programación y seguimiento.",
+ note:"Herramientas a la medida para pequeños negocios de oficios, hechas a la manera en que ya trabajan sus cuadrillas.",
+ svcT:"Lo que creamos:",svc0:"→ Cuantificación",svc1:"→ Logística de obra",svc2:"→ Programación",svc3:"→ Seguimiento",svc4:"→ Sitios web",svc5:"→ Tableros",svc6:"→ Consultoría",
+ crumb:"Sobre SiteLogic / Nuestro enfoque",crumbP:"Creado por un profesional de la construcción que enseña lectura de planos y cuantificación, para que cada herramienta hable el idioma de su cuadrilla.",
+ ph:"El tiempo muerto es dinero.",lead:"Creamos herramientas de flujo de trabajo para los oficios, desde la cuantificación hasta el andén de carga, para que las cuadrillas dediquen menos tiempo al papeleo y más a construir.",
+ talkA:"Hablemos →",close:"Cerrar ✕"}};
+const HTML={en:{l1:"We <i>build</i>",l2:"Better <i>flow</i>",aria:"We build better flow"},es:{l1:"<i>Creamos</i>",l2:"Mejor <i>flujo</i>",aria:"Creamos mejor flujo"}};
+TXT.en={};document.querySelectorAll("[data-t]").forEach(el=>{TXT.en[el.dataset.t]=el.textContent});
+function setLang(l,save){LANG=l==="es"?"es":"en";document.documentElement.lang=LANG;
+ document.querySelectorAll("[data-t]").forEach(el=>{const v=TXT[LANG][el.dataset.t];if(v!=null)el.textContent=v});
+ $("l1").innerHTML=HTML[LANG].l1;$("l2").innerHTML=HTML[LANG].l2;$("l1").setAttribute("aria-label",HTML[LANG].aria);
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sl===LANG)));
+ redrawCards();if(shown>=0){const k=shown;shown=-1;const h=hovered;hovered=-2;setCap(k);if(h!==k){hovered=h;document.body.style.cursor=h==null?"":"pointer"}}
+ if(promo.classList.contains("on")&&langFor&&langFor.langs){const t=promoV.currentTime,pl=!promoV.paused;setVideo(langFor.langs[LANG]);if(pl){const p=promoV.play();if(p)p.catch(()=>{})}}
+ if(save){try{localStorage.setItem("sl-lang",LANG)}catch(_){}}}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.sl,true)));
 function setVideo(v){promo.classList.toggle("tall",!!v.tall);if(!promoV.src.endsWith(v.promo))promoV.src=v.promo;promoV.poster=v.poster;$("promoN").textContent=v.title;$("promoTalk").textContent=v.cta;promo.setAttribute("aria-label",v.title)}
-function openLang(w){langFor=w;promoV.pause();setVideo(w.langs.en);$("langPick").hidden=false;promo.classList.add("on");$("langPick").querySelector("button").focus()}
+function openLang(w){langFor=w;promoV.pause();setVideo(w.langs[LANG]||w.langs.en);$("langPick").hidden=true;promo.classList.add("on");$("promoX").focus();try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{})}
 /* if the video starts any other way (its own play control), the picker still gets out of the way */
 promoV.addEventListener("play",()=>{$("langPick").hidden=true});
 document.querySelectorAll("#langPick button").forEach(b=>b.addEventListener("click",()=>{setVideo(langFor.langs[b.dataset.lang]);$("langPick").hidden=true;try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{})}));
@@ -299,7 +331,7 @@ $("capA").addEventListener("click",e=>{e.preventDefault();if(WORKS[shown]?.promo
 let gridT=0,sv=0,t0=performance.now(),last=t0,hovered=null,shown=-1,prevM=null,ab=0,abx=0;
 const tmpM=new THREE.Matrix4(),X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
 function setCap(i){if(i===hovered)return;hovered=i;document.body.style.cursor=i==null?"":"pointer";
- if(i!=null&&i!==shown){shown=i;const w=WORKS[i];$("capI").textContent=`[${String(i+1).padStart(2,"0")}]`;$("capN").textContent=w.title;$("capD").textContent=w.sum;$("capA").href="#"+w.slug;$("capA").textContent=w.promo?"▶ Play promo":"→ See project"}
+ if(i!=null&&i!==shown){shown=i;const w=WORKS[i];$("capI").textContent=`[${String(i+1).padStart(2,"0")}]`;const tw=LANG==="es"&&w.es?w.es:w;$("capN").textContent=tw.title;$("capD").textContent=tw.sum;$("capA").href="#"+w.slug;$("capA").textContent=w.promo?L("▶ Play promo","▶ Ver promo"):L("→ See project","→ Ver proyecto")}
  cap.classList.toggle("on",i!=null)}
 let started=false;
 function enter(){if(started)return;started=true;t0=performance.now();$("loader").classList.add("done")}
@@ -367,6 +399,7 @@ POSTER.onload=()=>{const t=textures[0],c=t.image.getContext("2d");c.setTransform
 POSTER2.onload=()=>{const t=textures[1],c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);DRAW[1](c);t.needsUpdate=true};
 (document.fonts?Promise.all([document.fonts.load('400 20px "Geist"'),document.fonts.load('500 20px "Geist"'),document.fonts.load('400 20px "Instrument Serif"')]).catch(()=>{}):Promise.resolve()).then(()=>{textures.forEach((t,i)=>{const c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,PW,PH);DRAW[i](c);t.needsUpdate=true});enter()});
 setTimeout(enter,2500);
+{let l=null;try{l=localStorage.getItem("sl-lang")}catch(_){}if(!l)l=/^es\b/i.test(navigator.language||"")?"es":"en";if(l==="es")setLang("es",false)}
 }
 </script>
 </body>
