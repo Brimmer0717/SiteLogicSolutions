@@ -84,6 +84,9 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
 .promo.on{opacity:1;visibility:visible;transition:opacity .35s}
 .promo figure{width:min(100%,calc((100svh - 140px)*16/9),1280px);display:grid;gap:12px}
 .promo video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
+.promo.tall figure{width:min(100%,calc((100svh - 140px)*9/16),460px)}
+.promo.tall video{aspect-ratio:9/16}
+@media(max-width:480px){#workBtn{display:none}}
 .promo figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:max(14px,calc(var(--u)*18));letter-spacing:-.03em}
 .promo .x{position:absolute;top:calc(var(--edge) + env(safe-area-inset-top,0px));right:max(var(--edge),env(safe-area-inset-right,0px))}
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);transition:opacity .6s .1s,visibility 0s .7s}
@@ -101,6 +104,7 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
     <span class="wm">SiteLogic<small>Systems</small></span>
   </a>
   <div class="acts">
+    <a class="pill outline" href="#intro" id="introBtn">▶ Meet us</a>
     <a class="pill accent" href="#contact" id="talk">Let’s talk</a>
     <a class="pill inkp" href="#work" id="workBtn">Work</a>
   </div>
@@ -254,7 +258,9 @@ document.documentElement.addEventListener("pointerleave",e=>{if(e.pointerType===
 const l1=$("l1"),l2=$("l2"),sub=$("sub"),finalEl=$("final"),ph=$("ph"),cap=$("cap");
 let wild=-1;const WILD=4;let spinW=0;/* Field Team Takeoff plays its promo; the other projects set off the sphere */
 const promo=$("promo"),promoV=$("promoV");
-function openPromo(i=0){const w=WORKS[i];if(!w||!w.promo)return;if(!promoV.src.endsWith(w.promo)){promoV.src=w.promo;promoV.poster=w.poster}$("promoN").textContent=w.title;$("promoTalk").textContent=w.cta;promo.setAttribute("aria-label",w.title+" promo");promo.classList.add("on");try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{});$("promoX").focus()}
+/* Daniela's company intro: a portrait video, opened from "Meet us" in the header */
+const INTRO={title:"Meet SiteLogic Systems",promo:"sitelogic-intro.mp4",poster:"sitelogic-intro-poster.jpg",cta:"Let’s talk →",tall:true};
+function openPromo(i=0){const w=typeof i==="number"?WORKS[i]:i;if(!w||!w.promo)return;promo.classList.toggle("tall",!!w.tall);if(!promoV.src.endsWith(w.promo)){promoV.src=w.promo;promoV.poster=w.poster}$("promoN").textContent=w.title;$("promoTalk").textContent=w.cta;promo.setAttribute("aria-label",w.title+" promo");promo.classList.add("on");try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{});$("promoX").focus()}
 function closePromo(){promo.classList.remove("on");promoV.pause()}
 $("promoX").addEventListener("click",closePromo);
 promo.addEventListener("click",e=>{if(e.target===promo)closePromo()});
@@ -263,6 +269,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&promo.classList.contains("on
 /* a promo first sends the cards wild (the sphere whips up behind the grid), then the video opens at the peak */
 let promoWait=0;function playPromo(i){if(promoWait||promo.classList.contains("on"))return;if(wild<0)wild=0;if(reduced){openPromo(i);return}promoWait=setTimeout(()=>{promoWait=0;openPromo(i)},1600)}
 addEventListener("click",e=>{if(hovered!=null&&WORKS[hovered].promo&&!promo.classList.contains("on")&&!(e.target instanceof Element&&e.target.closest("a,button,.promo")))playPromo(hovered)});
+$("introBtn").addEventListener("click",e=>{e.preventDefault();playPromo(INTRO)});
 $("capA").addEventListener("click",e=>{e.preventDefault();if(WORKS[shown]?.promo)playPromo(shown);else if(wild<0)wild=0});
 let gridT=0,sv=0,t0=performance.now(),last=t0,hovered=null,shown=-1,prevM=null,ab=0,abx=0;
 const tmpM=new THREE.Matrix4(),X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
