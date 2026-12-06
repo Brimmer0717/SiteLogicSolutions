@@ -1,0 +1,9 @@
+{
+  // SiteLogic Systems website (sitelogicbuilds.com), served as static files by a Cloudflare Worker.
+  // "name" must match the Worker in Cloudflare that this repository is connected to.
+  "name": "wild-bonus-e0d8",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
