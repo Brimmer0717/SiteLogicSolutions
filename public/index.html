@@ -90,6 +90,7 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
 .promo figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:max(14px,calc(var(--u)*18));letter-spacing:-.03em}
 .vwrap{position:relative}
 .langpick{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;background:color-mix(in srgb,#0d0f11 55%,transparent);border-radius:12px}
+.langpick[hidden]{display:none!important}
 .langpick p{font-size:18px;letter-spacing:-.02em;text-shadow:0 1px 8px #000}
 .langpick div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .langpick .pill{height:48px;padding:0 26px;font-size:17px}
@@ -276,6 +277,8 @@ const INTRO={title:"Meet SiteLogic Systems",promo:"sitelogic-intro-v2.mp4",poste
 /* the intro asks English or Español first; the pick loads that version and plays it */
 function setVideo(v){if(!promoV.src.endsWith(v.promo))promoV.src=v.promo;promoV.poster=v.poster;$("promoN").textContent=v.title;$("promoTalk").textContent=v.cta;promo.setAttribute("aria-label",v.title)}
 function openLang(w){promo.classList.toggle("tall",!!w.tall);promoV.pause();setVideo(w.langs.en);$("langPick").hidden=false;promo.classList.add("on");$("langPick").querySelector("button").focus()}
+/* if the video starts any other way (its own play control), the picker still gets out of the way */
+promoV.addEventListener("play",()=>{$("langPick").hidden=true});
 document.querySelectorAll("#langPick button").forEach(b=>b.addEventListener("click",()=>{setVideo(INTRO.langs[b.dataset.lang]);$("langPick").hidden=true;try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{})}));
 function openPromo(i=0){const w=typeof i==="number"?WORKS[i]:i;if(!w||!w.promo)return;if(w.langs){openLang(w);return}$("langPick").hidden=true;promo.classList.toggle("tall",!!w.tall);if(!promoV.src.endsWith(w.promo)){promoV.src=w.promo;promoV.poster=w.poster}$("promoN").textContent=w.title;$("promoTalk").textContent=w.cta;promo.setAttribute("aria-label",w.title+" promo");promo.classList.add("on");try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{});$("promoX").focus()}
 function closePromo(){promo.classList.remove("on");promoV.pause();$("langPick").hidden=true}
