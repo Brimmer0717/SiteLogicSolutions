@@ -88,6 +88,11 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
 .promo.tall video{aspect-ratio:9/16}
 @media(max-width:480px){#workBtn{display:none}}
 .promo figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:max(14px,calc(var(--u)*18));letter-spacing:-.03em}
+.vwrap{position:relative}
+.langpick{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;background:color-mix(in srgb,#0d0f11 55%,transparent);border-radius:12px}
+.langpick p{font-size:18px;letter-spacing:-.02em;text-shadow:0 1px 8px #000}
+.langpick div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.langpick .pill{height:48px;padding:0 26px;font-size:17px}
 .promo .x{position:absolute;top:calc(var(--edge) + env(safe-area-inset-top,0px));right:max(var(--edge),env(safe-area-inset-right,0px))}
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);transition:opacity .6s .1s,visibility 0s .7s}
 .loader.done{opacity:0;visibility:hidden}
@@ -143,7 +148,13 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
 <div class="promo" id="promo" role="dialog" aria-modal="true" aria-label="Field Team Takeoff promo">
   <button class="pill inkp x" id="promoX">Close ✕</button>
   <figure>
-    <video id="promoV" src="field-team-takeoff-promo.mp4" poster="takeoff-poster.jpg" controls playsinline preload="metadata"></video>
+    <div class="vwrap">
+      <video id="promoV" src="field-team-takeoff-promo.mp4" poster="takeoff-poster.jpg" controls playsinline preload="metadata"></video>
+      <div class="langpick" id="langPick" hidden>
+        <p>Choose a language · Elige un idioma</p>
+        <div><button class="pill accent" data-lang="en">English</button><button class="pill accent" data-lang="es">Español</button></div>
+      </div>
+    </div>
     <figcaption><span id="promoN">Field Team Takeoff</span><a class="pill accent" href="#contact" id="promoTalk">Get it for your crew →</a></figcaption>
   </figure>
 </div>
@@ -259,9 +270,15 @@ const l1=$("l1"),l2=$("l2"),sub=$("sub"),finalEl=$("final"),ph=$("ph"),cap=$("ca
 let wild=-1;const WILD=4;let spinW=0;/* Field Team Takeoff plays its promo; the other projects set off the sphere */
 const promo=$("promo"),promoV=$("promoV");
 /* Daniela's company intro: a portrait video, opened from "Meet us" in the header */
-const INTRO={title:"Meet SiteLogic Systems",promo:"sitelogic-intro-v2.mp4",poster:"sitelogic-intro-poster-v2.jpg",cta:"Let’s talk →",tall:true};
-function openPromo(i=0){const w=typeof i==="number"?WORKS[i]:i;if(!w||!w.promo)return;promo.classList.toggle("tall",!!w.tall);if(!promoV.src.endsWith(w.promo)){promoV.src=w.promo;promoV.poster=w.poster}$("promoN").textContent=w.title;$("promoTalk").textContent=w.cta;promo.setAttribute("aria-label",w.title+" promo");promo.classList.add("on");try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{});$("promoX").focus()}
-function closePromo(){promo.classList.remove("on");promoV.pause()}
+const INTRO={title:"Meet SiteLogic Systems",promo:"sitelogic-intro-v2.mp4",poster:"sitelogic-intro-poster-v2.jpg",cta:"Let’s talk →",tall:true,
+ langs:{en:{promo:"sitelogic-intro-v2.mp4",poster:"sitelogic-intro-poster-v2.jpg",title:"Meet SiteLogic Systems",cta:"Let’s talk →"},
+        es:{promo:"sitelogic-intro-es.mp4",poster:"sitelogic-intro-poster-es.jpg",title:"Conozca SiteLogic Systems",cta:"Hablemos →"}}};
+/* the intro asks English or Español first; the pick loads that version and plays it */
+function setVideo(v){if(!promoV.src.endsWith(v.promo))promoV.src=v.promo;promoV.poster=v.poster;$("promoN").textContent=v.title;$("promoTalk").textContent=v.cta;promo.setAttribute("aria-label",v.title)}
+function openLang(w){promo.classList.toggle("tall",!!w.tall);promoV.pause();setVideo(w.langs.en);$("langPick").hidden=false;promo.classList.add("on");$("langPick").querySelector("button").focus()}
+document.querySelectorAll("#langPick button").forEach(b=>b.addEventListener("click",()=>{setVideo(INTRO.langs[b.dataset.lang]);$("langPick").hidden=true;try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{})}));
+function openPromo(i=0){const w=typeof i==="number"?WORKS[i]:i;if(!w||!w.promo)return;if(w.langs){openLang(w);return}$("langPick").hidden=true;promo.classList.toggle("tall",!!w.tall);if(!promoV.src.endsWith(w.promo)){promoV.src=w.promo;promoV.poster=w.poster}$("promoN").textContent=w.title;$("promoTalk").textContent=w.cta;promo.setAttribute("aria-label",w.title+" promo");promo.classList.add("on");try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{});$("promoX").focus()}
+function closePromo(){promo.classList.remove("on");promoV.pause();$("langPick").hidden=true}
 $("promoX").addEventListener("click",closePromo);
 promo.addEventListener("click",e=>{if(e.target===promo)closePromo()});
 $("promoTalk").addEventListener("click",e=>{e.preventDefault();closePromo();scrollTo({top:SCROLL*innerHeight,behavior:reduced?"auto":"smooth"})});
