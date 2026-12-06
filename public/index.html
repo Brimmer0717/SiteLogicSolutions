@@ -259,7 +259,7 @@ const l1=$("l1"),l2=$("l2"),sub=$("sub"),finalEl=$("final"),ph=$("ph"),cap=$("ca
 let wild=-1;const WILD=4;let spinW=0;/* Field Team Takeoff plays its promo; the other projects set off the sphere */
 const promo=$("promo"),promoV=$("promoV");
 /* Daniela's company intro: a portrait video, opened from "Meet us" in the header */
-const INTRO={title:"Meet SiteLogic Systems",promo:"sitelogic-intro.mp4",poster:"sitelogic-intro-poster.jpg",cta:"Let’s talk →",tall:true};
+const INTRO={title:"Meet SiteLogic Systems",promo:"sitelogic-intro-v2.mp4",poster:"sitelogic-intro-poster-v2.jpg",cta:"Let’s talk →",tall:true};
 function openPromo(i=0){const w=typeof i==="number"?WORKS[i]:i;if(!w||!w.promo)return;promo.classList.toggle("tall",!!w.tall);if(!promoV.src.endsWith(w.promo)){promoV.src=w.promo;promoV.poster=w.poster}$("promoN").textContent=w.title;$("promoTalk").textContent=w.cta;promo.setAttribute("aria-label",w.title+" promo");promo.classList.add("on");try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{});$("promoX").focus()}
 function closePromo(){promo.classList.remove("on");promoV.pause()}
 $("promoX").addEventListener("click",closePromo);
