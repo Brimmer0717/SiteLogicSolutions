@@ -87,11 +87,13 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
 .promo.tall figure{width:min(100%,calc((100svh - 140px)*9/16),460px)}
 .promo.tall video{aspect-ratio:9/16}
 @media(max-width:480px){#workBtn{display:none}}
-.lang{display:inline-flex;height:var(--pill);border-radius:calc(var(--pill)/2);border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);padding:3px;gap:2px}
-.lang button{border-radius:999px;padding:0 calc(var(--u)*11);min-width:calc(var(--pill) - 6px);font-size:max(12px,calc(var(--u)*14));font-weight:500;letter-spacing:.02em;color:var(--dim);transition:background .2s,color .2s}
+.lang{display:inline-flex;align-items:center;height:var(--pill);border-radius:calc(var(--pill)/2);border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);padding:3px;gap:2px}
+.lang .globe{width:calc(var(--pill)*.5);height:calc(var(--pill)*.5);margin:0 calc(var(--u)*4) 0 calc(var(--u)*9);flex:none;color:var(--accent)}
+.lang button{height:100%}
+.lang button{border-radius:999px;padding:0 calc(var(--u)*12);min-width:calc(var(--pill) - 6px);font-size:max(13px,calc(var(--u)*15));font-weight:400;letter-spacing:-.02em;color:var(--dim);transition:background .2s,color .2s}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .lang button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-@media(max-width:480px){.acts{gap:5px}.acts .pill{padding:0 12px}.wm{display:none}}
+@media(max-width:480px){.acts{gap:4px}.acts .pill{padding:0 10px}.wm{display:none}.lang{padding:0}.lang button[aria-pressed="true"]{display:none}.lang button{color:var(--ink);padding:0 10px 0 0;min-width:0}.lang .globe{margin:0 5px 0 9px;width:15px;height:15px}}
 @media(max-width:360px){#introBtn{display:none}}
 html[lang="es"] .lead{font-size:calc(var(--u)*64)}
 html[lang="es"] .sub{width:calc(var(--u)*290)}
@@ -119,7 +121,7 @@ html[lang="es"] .sub{width:calc(var(--u)*290)}
     <span class="wm">SiteLogic<small>Systems</small></span>
   </a>
   <div class="acts">
-    <div class="lang" role="group" aria-label="Language · Idioma"><button type="button" data-sl="en" aria-pressed="true" title="English">EN</button><button type="button" data-sl="es" aria-pressed="false" title="Español">ES</button></div>
+    <div class="lang" role="group" aria-label="Language · Idioma"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.8 3.8 9.2s-1.2 6.6-3.8 9.2M12 2.8C9.4 5.4 8.2 8.6 8.2 12s1.2 6.6 3.8 9.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><button type="button" data-sl="en" aria-pressed="true" lang="en">English</button><button type="button" data-sl="es" aria-pressed="false" lang="es">Español</button></div>
     <a class="pill outline" href="#intro" id="introBtn" data-t="meet">▶ Meet us</a>
     <a class="pill accent" href="#contact" id="talk" data-t="talk">Let’s talk</a>
     <a class="pill inkp" href="#work" id="workBtn" data-t="work">Work</a>
