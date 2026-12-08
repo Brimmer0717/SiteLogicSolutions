@@ -367,7 +367,7 @@ addEventListener("click",e=>{if(hovered!=null&&WORKS[hovered].promo&&!promo.clas
 $("introBtn").addEventListener("click",e=>{e.preventDefault();playPromo(INTRO)});
 $("capA").addEventListener("click",e=>{e.preventDefault();if(WORKS[shown]?.promo)playPromo(shown);else if(wild<0)wild=0});
 let gridT=0,sv=0,t0=performance.now(),last=t0,hovered=null,shown=-1,prevM=null,ab=0,abx=0;
-const tmpM=new THREE.Matrix4(),X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
+const QI=new THREE.Quaternion(),tmpM=new THREE.Matrix4(),X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
 function setCap(i){if(i===hovered)return;hovered=i;document.body.style.cursor=i==null?"":"pointer";
  if(i!=null&&i!==shown){shown=i;const w=WORKS[i];$("capI").textContent=`[${String(i+1).padStart(2,"0")}]`;const tw=LANG==="es"&&w.es?w.es:w;$("capN").textContent=tw.title;$("capD").textContent=tw.sum;$("capA").href="#"+w.slug;$("capA").textContent=w.promo?L("▶ Play promo","▶ Ver promo"):L("→ See project","→ Ver proyecto")}
  cap.classList.toggle("on",i!=null)}
@@ -396,7 +396,7 @@ function frame(now){
  const inGrid=s>=S.grid[0];let hit=null;
  if(mouse.in&&!mouse.ui){ndc.set(mouse.x/W*2-1,-(mouse.y/H)*2+1);ray.setFromCamera(ndc,camera);const hs=ray.intersectObjects(cards.filter(c=>c.mesh.visible).map(c=>c.mesh));if(hs.length)hit={i:cards.findIndex(c=>c.mesh===hs[0].object),uv:hs[0].uv}}
  gridT=inGrid?gridT+dt:0;
- panReady=inGrid&&!reduced?gridT>2.1:inGrid;if(!inGrid){pan=panMax;panV=0;panTarget=null}
+ panReady=inGrid&&(reduced||gridT>.25);if(!inGrid){pan=panMax;panV=0;panTarget=null}
  if(!drag){if(panTarget!=null){pan+=(panTarget-pan)*(1-Math.exp(-dt*9));if(Math.abs(panTarget-pan)<.5){pan=panTarget;panTarget=null}}
   else{pan+=panV*dt;panV*=Math.exp(-dt*3.2);if(Math.abs(panV)<5)panV=0;
    if(pan>panMax){pan+=(panMax-pan)*(1-Math.exp(-dt*10));panV=0}else if(pan<-panMax){pan+=(-panMax-pan)*(1-Math.exp(-dt*10));panV=0}}}
@@ -406,25 +406,21 @@ function frame(now){
   const m=c.m.uniforms;let vis=true,settled=false;
   if(!inGrid){
    if(reduced){vis=false}else{
+   /* each sheet rides the ribbon, then peels off it and glides straight into its slot in the row */
    const rp=range(s,S.ribbon),step=rW+gap,head=lerp(rp,sm(rp),.35)*(curveLen+WORKS.length*step+H*.2),d=head-(i+.5)*step,uu=d/curveLen;
-   vis=rp>0&&uu>=0&&uu<=1;if(vis){const p=curve.getPointAt(uu),t=curve.getTangentAt(uu);X.copy(t).normalize();Y.copy(UP).addScaledVector(X,-X.y).normalize();Z.crossVectors(X,Y);
-    tmpM.makeBasis(X,Y,Z);c.mesh.quaternion.setFromRotationMatrix(tmpM);c.mesh.position.copy(p);c.mesh.scale.set(rW,rH,1)}}
+   const cell=cells[i],tx=cell.cx-W/2+pan,ty=H/2-cell.cy,b=clamp((uu-.48)/.42),e=b<.5?4*b*b*b:1-Math.pow(-2*b+2,3)/2;c.e=e;
+   vis=rp>0&&uu>=0;if(vis){const q=clamp(uu),p=curve.getPointAt(q),t=curve.getTangentAt(q);X.copy(t).normalize();Y.copy(UP).addScaledVector(X,-X.y).normalize();Z.crossVectors(X,Y);
+    tmpM.makeBasis(X,Y,Z);c.mesh.quaternion.setFromRotationMatrix(tmpM);if(e>0)c.mesh.quaternion.slerp(QI,e);
+    const lift=Math.sin(Math.PI*e)*H*.06;c.mesh.position.set(lerp(p.x,tx,e),lerp(p.y,ty,e)+lift,lerp(p.z,0,e));c.mesh.scale.set(lerp(rW,cell.w,e),lerp(rH,cell.h,e),1)}
+   m.uOp.value=1}
   }else{
-   const cell=cells[i],tx=cell.cx-W/2+pan,ty=H/2-cell.cy,delay=i/Math.max(1,WORKS.length-1)*.45,tq=reduced||gp>=1?1:clamp((gp-delay)/.5),e=eo(tq);
-   const f=FROM[i],bob=reduced?0:1;
-   /* the pause: each card floats loosely spread around its cell, drifting, before it spins and locks */
-   let sx=tx*1.35+(i%2?1:-1)*W*.03+Math.sin(tt*.8+i*1.7)*14*u*bob,sy=ty*1.4+(i<2?1:-1)*H*.02+Math.cos(tt*.65+i*2.3)*12*u*bob;
-   const sz=-H*.28+Math.sin(tt*.5+i)*20*u*bob,cx=lerp(sx,tx,.55)+(i%2?1:-1)*W*.08,cy=lerp(sy,ty,.55)+(i%3-1)*H*.1,k=1-e;
-   c.mesh.position.set(k*k*sx+2*k*e*cx+e*e*tx,k*k*sy+2*k*e*cy+e*e*ty,k*k*sz+2*k*e*sz*.35);
-   const kr=Math.pow(k,1.6),sway=bob*Math.sin(tt*.7+i*1.3)*.08;c.mesh.rotation.set(((i%2?.22:-.22)+sway)*kr,((i%2?-.35:.35)+sway)*kr+(1-sm(tq))*Math.PI*2,(i%3-1)*.12*kr);
-   c.mesh.scale.set(cell.w,cell.h,1);vis=!finalOn;
-settled=tq>=1;
-   m.uOp.value=clamp(gridT/.6);
+   const cell=cells[i],tx=cell.cx-W/2+pan,ty=H/2-cell.cy;c.e=1;
+   c.mesh.position.set(tx,ty,0);c.mesh.rotation.set(0,0,0);c.mesh.scale.set(cell.w,cell.h,1);vis=!finalOn;settled=true;m.uOp.value=1;
   }
   c.mesh.visible=vis;const on=vis&&hit&&hit.i===i;
   if(on){m.uTouch.value.lerp(hit.uv,1-Math.exp(-dt*18));if(settled&&wild<0&&s<S.blinds[0]+.2)hov=i}
   c.hov+=((on?1:0)-c.hov)*(1-Math.exp(-dt*(on?2.4:1.1)));
-  m.uHover.value=c.hov*(inGrid?18:14)*u;m.uWind.value=reduced?0:((inGrid?wa*6:2.4)+c.hov*(inGrid?7:10))*u;m.uTime.value+=dt*(1+c.hov);
+  m.uHover.value=c.hov*(inGrid?18:14)*u;m.uWind.value=reduced?0:((inGrid?wa*6:2.4*(1-(c.e||0)))+c.hov*(inGrid?7:10))*u;m.uTime.value+=dt*(1+c.hov);
   m.uSize.value.set(c.mesh.scale.x,c.mesh.scale.y);
  });
  /* the bridge between caption and grid keeps the hover */
