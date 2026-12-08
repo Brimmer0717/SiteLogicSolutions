@@ -6,3 +6,6 @@
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/apps/*
+  Access-Control-Allow-Origin: *
