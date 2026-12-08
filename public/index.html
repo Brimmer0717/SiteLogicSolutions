@@ -52,6 +52,15 @@ a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:
 .sub{position:absolute;left:50%;top:calc(50% - var(--u)*28);width:calc(var(--u)*250);transform:translateX(-50%);text-align:center;font-size:max(13px,calc(var(--u)*16));line-height:1.15;letter-spacing:-.04em;color:var(--dim)}
 @media(orientation:portrait){.line{font-size:calc(var(--u)*66)}.l1{top:calc(50% - var(--u)*120)}.l2{top:calc(50% + var(--u)*50)}.sub{width:calc(var(--u)*230)}}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+html{touch-action:pan-y pinch-zoom}
+html.dragging,html.dragging *{-webkit-user-select:none;user-select:none}
+.panbtns{position:absolute;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:10px;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.panbtns.on{opacity:1;visibility:visible;transition:opacity .4s}
+.panbtns button{width:var(--pill);height:var(--pill);border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);font-size:max(14px,calc(var(--u)*17));display:grid;place-items:center;transition:background .2s,opacity .2s}
+.panbtns button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.panbtns button:disabled{opacity:.3;cursor:default}
+.panbtns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(orientation:portrait){.panbtns{display:none}}
 .cap{position:absolute;z-index:3;display:flex;gap:calc(var(--u)*24);align-items:flex-start;justify-content:space-between;opacity:0;transform:translateY(calc(var(--u)*-6));transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .cap.on{opacity:1;transform:none;pointer-events:auto}
 .cap .t{font-size:calc(var(--u)*26);letter-spacing:-.04em;white-space:nowrap}
@@ -133,6 +142,7 @@ html[lang="es"] .sub{width:calc(var(--u)*290)}
   <p class="line l2" id="l2" aria-hidden="true" data-h="l2">Better <i>flow</i></p>
   <p class="sub" id="sub" data-t="sub">AI-built workflow tools for construction trades: takeoffs, scheduling, production tracking.</p>
   <canvas id="gl"></canvas>
+  <div class="panbtns" id="panBtns"><button type="button" id="panL" aria-label="Previous project">←</button><button type="button" id="panR" aria-label="Next project">→</button></div>
   <div class="cap" id="cap" aria-live="polite">
     <div class="t"><b id="capI">[01]</b><span id="capN"></span></div>
     <p id="capD"></p>
@@ -177,6 +187,10 @@ html[lang="es"] .sub{width:calc(var(--u)*290)}
 <script>
 {
 const WORKS=[
+ {slug:"sitebalance",title:"SiteBalance",sum:"A job inventory app for the crew’s phones: material on hand, supplier invoices, tools and rentals, all in one count.",promo:"sitebalance-promo.mp4",poster:"sitebalance-poster.jpg",cta:"Try it free for 14 days →",
+    langs:{en:{promo:"sitebalance-promo.mp4",poster:"sitebalance-poster.jpg",title:"SiteBalance",cta:"Try it free for 14 days →"},
+           es:{promo:"sitebalance-promo.mp4",poster:"sitebalance-poster.jpg",title:"SiteBalance",cta:"Pruébela gratis 14 días →"}},
+    es:{title:"SiteBalance",sum:"Una app de inventario de obra para los teléfonos de la cuadrilla: material disponible, facturas de proveedores, herramientas y rentas en un solo conteo."}},
  {slug:"field-team-takeoff",title:"Field Team Takeoff",sum:"A field app for foremen: quantity takeoffs, production tracking, manpower and materials in one place.",promo:"field-team-takeoff-promo.mp4",poster:"takeoff-poster.jpg",cta:"Get it for your crew →",
     langs:{en:{promo:"field-team-takeoff-promo.mp4",poster:"takeoff-poster.jpg",title:"Field Team Takeoff",cta:"Get it for your crew →"},
            es:{promo:"field-team-takeoff-promo-es.mp4",poster:"takeoff-poster-es.jpg",title:"Field Team Takeoff",cta:"Consígala para su cuadrilla →"}},
@@ -204,11 +218,13 @@ $("talk").addEventListener("click",e=>{e.preventDefault();scrollTo({top:SCROLL*i
 /* ---------- project posters, drawn ---------- */
 const PW=1200,PH=750;const POSTER=new Image();POSTER.src="takeoff-poster.jpg";const POSTER2=new Image();POSTER2.src="sitelogic-poster.jpg";
 const POSTER_ES=new Image();POSTER_ES.src="takeoff-poster-es.jpg";const POSTER2_ES=new Image();POSTER2_ES.src="sitelogic-poster-es-v2.jpg";
+const POSTER_SB=new Image();POSTER_SB.src="sitebalance-poster.jpg";
 let LANG="en";const L=(en,es)=>LANG==="es"?es:en;
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
 function txt(c,t,x,y,size,col,w=400,f="Geist"){c.font=`${w} ${size}px ${f}, sans-serif`;c.fillStyle=col;c.fillText(t,x,y)}
 function chrome(c,bg,bar){c.fillStyle=bg;c.fillRect(0,0,PW,PH);c.fillStyle=bar;c.fillRect(0,0,PW,54);["#ff5f57","#febc2e","#28c840"].forEach((k,i)=>{c.fillStyle=k;c.beginPath();c.arc(30+i*24,27,7,0,7);c.fill()})}
 const DRAW=[
+ c=>{if(POSTER_SB.naturalWidth){c.drawImage(POSTER_SB,0,0,PW,PH);return}c.fillStyle="#141618";c.fillRect(0,0,PW,PH);c.fillStyle="#e7480d";c.beginPath();c.arc(84,120,14,0,7);c.fill();txt(c,"SiteBalance",112,140,64,"#fff",500);txt(c,"Built for the crew’s phones.",84,200,26,"#8e959b")},
  c=>{const P=LANG==="es"&&POSTER_ES.naturalWidth?POSTER_ES:POSTER;if(P.naturalWidth){c.drawImage(P,0,0,PW,PH);return}chrome(c,"#14181b","#0d1012");c.fillStyle="#1c2226";c.fillRect(0,54,300,PH);txt(c,"Field Team Takeoff",28,104,24,"#fff",500);
   ["Takeoff","Production","Manpower","Materials"].forEach((t,i)=>{if(!i){c.fillStyle="#e7480d22";rr(c,16,130,268,46,10);c.fill()}txt(c,t,32,161+i*56,19,i?"#9aa3a9":"#e7480d")});
   [["Drywall","4,820 sf"],["Metal stud","1,260 lf"],["Corner bead","388 lf"]].forEach(([a,b],i)=>{txt(c,a,32,420+i*62,17,"#9aa3a9");txt(c,b,190,420+i*62,17,"#fff",500)});
@@ -249,7 +265,7 @@ void main(){vec2 uv=gl_FrontFacing?vUv:vec2(1.-vUv.x,vUv.y);gl_FragColor=vec4(te
 const geo=new THREE.PlaneGeometry(1,1,40,25);
 const CVS=[];const textures=DRAW.map(d=>{const cv=document.createElement("canvas");cv.width=PW;cv.height=PH;d(cv.getContext("2d"));CVS.push(cv);const t=new THREE.CanvasTexture(cv);t.anisotropy=8;return t});
 function redrawCards(){DRAW.forEach((d,i)=>{const c=CVS[i].getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,PW,PH);d(c);textures[i].needsUpdate=true})}
-[POSTER,POSTER2,POSTER_ES,POSTER2_ES].forEach(im=>im.addEventListener("load",()=>redrawCards()));
+[POSTER_SB,POSTER,POSTER2,POSTER_ES,POSTER2_ES].forEach(im=>im.addEventListener("load",()=>redrawCards()));
 const cards=textures.map((t,i)=>{const m=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,side:THREE.DoubleSide,transparent:true,
  uniforms:{uMap:{value:t},uTime:{value:i*1.7},uWind:{value:0},uHover:{value:0},uTouch:{value:new THREE.Vector2(.5,.5)},uSize:{value:new THREE.Vector2(100,62)},uOp:{value:1}}});
  const mesh=new THREE.Mesh(geo,m);mesh.frustumCulled=false;scene.add(mesh);return {mesh,m,hov:0,i}});
@@ -263,7 +279,7 @@ for(let i=0;i<N;i++){const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),a=i*gold,n=new THRE
 sphere.visible=false;
 
 const PTS=[[-.75,-1.7,-2],[-.48,-.78,-1.9],[-.16,-.44,-1.7],[.2,-.3,-1.25],[.44,-.18,-.55],[.36,-.05,.4],[0,0,1.02],[-.34,.08,.68],[-.46,.17,-.05],[-.3,.3,-.62],[.02,.48,-.98],[.34,.66,-1.2],[.66,.88,-1.4],[1.1,1.35,-1.6]];
-let W=1,H=1,u=1,portrait=false,curve,curveLen=1,rH=1,rW=1,gap=1,cells=[],gridTop=0,gridLeft=0,gridW=0;
+let W=1,H=1,u=1,portrait=false,curve,curveLen=1,rH=1,rW=1,gap=1,cells=[],gridTop=0,gridLeft=0,gridW=0,rowY=0,rowH=0,panMax=0,pan=0,panV=0,cardStep=1;
 const FROM=["left","top","bottom","right"];
 
 function resize(){
@@ -272,12 +288,14 @@ function resize(){
  camera.aspect=W/H;camera.position.set(0,0,H/2/Math.tan(15*Math.PI/180));camera.far=camera.position.z*6;camera.updateProjectionMatrix();
  const sx=portrait?W*1.2:W;curve=new THREE.CatmullRomCurve3(PTS.map(([x,y,z])=>new THREE.Vector3(x*sx,y*H,z*H)),false,"centripetal");curveLen=curve.getLength();
  rH=portrait?Math.min(H*.2,W*.34):H*.24;rW=rH*1.6;gap=rH*.05;
- const n=WORKS.length,cols=2,rows=Math.ceil(n/cols),g=(portrait?8:16)*u,top=(portrait?215:220)*u,bottom=(portrait?200:150)*u,side=20*u;
- let h=(H-top-bottom-g*(rows-1))/rows,w=h*1.6;const maxW=(W-2*side-g*(cols-1))/cols;if(w>maxW){w=maxW;h=w/1.6}
- gridW=cols*w+(cols-1)*g;const gridH=rows*h+(rows-1)*g;gridLeft=(W-gridW)/2;gridTop=top+(H-top-bottom-gridH)/2;
- cells=WORKS.map((_,i)=>{const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols),off=(cols-inRow)*(w+g)/2;
-  const x=gridLeft+off+c*(w+g),y=gridTop+r*(h+g);return {cx:x+w/2,cy:y+h/2,w,h}});
+ /* one horizontal row, centred; wider than the screen, so it pans left and right once the cards have lined up */
+ const n=WORKS.length,g=(portrait?12:22)*u,top=(portrait?215:220)*u,bottom=(portrait?200:150)*u,side=20*u;
+ let w=portrait?Math.min(W*.74,(H-top-bottom)*1.6):Math.min((H-top-bottom)*.8,300*u)*1.6;const h=w/1.6;
+ const rowW=n*w+(n-1)*g;rowY=top+(H-top-bottom)/2;rowH=h;cardStep=w+g;panMax=Math.max(0,(rowW-W)/2+side);pan=clamp(pan,-panMax,panMax);
+ cells=WORKS.map((_,i)=>({cx:W/2-rowW/2+w/2+i*(w+g),cy:rowY,w,h}));
+ gridW=Math.min(W-2*side,portrait?W:2*w+g);gridLeft=(W-gridW)/2;gridTop=rowY-h/2;
  const cap=$("cap");cap.style.left=gridLeft+"px";cap.style.width=gridW+"px";cap.style.top=Math.max(70*u+40,gridTop-(portrait?100:86)*u)+"px";
+ const pb=$("panBtns");if(pb)pb.style.top=(rowY+h/2+18*u)+"px";
  sphere.scale.setScalar(portrait?Math.min(H*.62,W*1.05):H*.62);sphere.position.set(0,0,-H*.6);
 }
 addEventListener("resize",resize);resize();
@@ -287,6 +305,24 @@ const mouse={x:-1e4,y:-1e4,in:false,ui:false,touch:false},ray=new THREE.Raycaste
 function onP(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.in=true;mouse.touch=e.pointerType!=="mouse";mouse.ui=e.target instanceof Element&&!!e.target.closest("a,button")}
 addEventListener("pointermove",onP,{passive:true});addEventListener("pointerdown",onP,{passive:true});
 document.documentElement.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")mouse.in=false});
+
+/* ---------- pan: once the row has lined up, drag, swipe, wheel or arrows move it left and right ---------- */
+let panReady=false,drag=null,dragMoved=0;
+function inRowBand(y){return Math.abs(y-rowY)<rowH*.6}
+addEventListener("pointerdown",e=>{if(!panReady||promo.classList.contains("on")||(e.target instanceof Element&&e.target.closest("a,button,.promo")))return;if(!inRowBand(e.clientY))return;
+ drag={x:e.clientX,p:pan,t:performance.now(),lx:e.clientX,id:e.pointerId};dragMoved=0;panV=0;panTarget=null;document.documentElement.classList.add("dragging")},{passive:true});
+addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;dragMoved=Math.max(dragMoved,Math.abs(dx));
+ const now=performance.now(),dtm=Math.max(1,now-drag.t);panV=(e.clientX-drag.lx)/dtm*1000;drag.t=now;drag.lx=e.clientX;
+ let p=drag.p+dx;if(p>panMax)p=panMax+(p-panMax)*.35;if(p<-panMax)p=-panMax+(p+panMax)*.35;pan=p},{passive:true});
+function endDrag(){if(!drag)return;if(performance.now()-drag.t>90)panV=0;drag=null;document.documentElement.classList.remove("dragging");
+ /* on a phone the row settles on a card; on a big screen it glides to a stop wherever it is let go */
+ if(portrait&&dragMoved>6){const k=Math.round((panMax-(pan+clamp(panV*.22,-cardStep,cardStep)))/cardStep);panTarget=clamp(panMax-k*cardStep,-panMax,panMax);panV=0}}
+addEventListener("pointerup",endDrag,{passive:true});addEventListener("pointercancel",endDrag,{passive:true});
+addEventListener("click",e=>{if(dragMoved>6){e.stopImmediatePropagation();e.preventDefault();dragMoved=0}},true);
+addEventListener("wheel",e=>{if(!panReady||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;pan=clamp(pan-e.deltaX,-panMax,panMax);panV=0},{passive:true});
+let panTarget=null;function step(d){if(!panReady)return;const k=Math.round((panMax-pan)/cardStep)+d;panTarget=clamp(panMax-k*cardStep,-panMax,panMax);panV=0}
+addEventListener("keydown",e=>{if(promo.classList.contains("on")||!panReady)return;if(e.key==="ArrowLeft"){step(-1)}else if(e.key==="ArrowRight"){step(1)}});
+$("panL").addEventListener("click",()=>step(-1));$("panR").addEventListener("click",()=>step(1));
 
 /* ---------- loop ---------- */
 const l1=$("l1"),l2=$("l2"),sub=$("sub"),finalEl=$("final"),ph=$("ph"),cap=$("cap");
@@ -359,7 +395,13 @@ function frame(now){
  /* sheets */
  const inGrid=s>=S.grid[0];let hit=null;
  if(mouse.in&&!mouse.ui){ndc.set(mouse.x/W*2-1,-(mouse.y/H)*2+1);ray.setFromCamera(ndc,camera);const hs=ray.intersectObjects(cards.filter(c=>c.mesh.visible).map(c=>c.mesh));if(hs.length)hit={i:cards.findIndex(c=>c.mesh===hs[0].object),uv:hs[0].uv}}
- gridT=inGrid?gridT+dt:0;if(wild>=0){wild+=dt;if(wild>WILD)wild=-1}const wa=wild>=0?clamp(wild/.35)*clamp((WILD-wild)/.8):0;const gp=clamp(gridT/1.8);let hov=null;
+ gridT=inGrid?gridT+dt:0;
+ panReady=inGrid&&!reduced?gridT>2.1:inGrid;if(!inGrid){pan=panMax;panV=0;panTarget=null}
+ if(!drag){if(panTarget!=null){pan+=(panTarget-pan)*(1-Math.exp(-dt*9));if(Math.abs(panTarget-pan)<.5){pan=panTarget;panTarget=null}}
+  else{pan+=panV*dt;panV*=Math.exp(-dt*3.2);if(Math.abs(panV)<5)panV=0;
+   if(pan>panMax){pan+=(panMax-pan)*(1-Math.exp(-dt*10));panV=0}else if(pan<-panMax){pan+=(-panMax-pan)*(1-Math.exp(-dt*10));panV=0}}}
+ const pbs=$("panBtns");if(pbs){const showB=panReady&&panMax>0&&s<S.blinds[0];pbs.classList.toggle("on",showB);$("panL").disabled=pan>=panMax-1;$("panR").disabled=pan<=-panMax+1}
+ if(panReady&&!mouse.ui&&mouse.in&&!mouse.touch)document.documentElement.style.cursor=drag&&dragMoved>6?"grabbing":(inRowBand(mouse.y)?"grab":"");else if(!drag)document.documentElement.style.cursor="";if(wild>=0){wild+=dt;if(wild>WILD)wild=-1}const wa=wild>=0?clamp(wild/.35)*clamp((WILD-wild)/.8):0;const gp=clamp(gridT/1.8);let hov=null;
  cards.forEach((c,i)=>{
   const m=c.m.uniforms;let vis=true,settled=false;
   if(!inGrid){
@@ -368,7 +410,7 @@ function frame(now){
    vis=rp>0&&uu>=0&&uu<=1;if(vis){const p=curve.getPointAt(uu),t=curve.getTangentAt(uu);X.copy(t).normalize();Y.copy(UP).addScaledVector(X,-X.y).normalize();Z.crossVectors(X,Y);
     tmpM.makeBasis(X,Y,Z);c.mesh.quaternion.setFromRotationMatrix(tmpM);c.mesh.position.copy(p);c.mesh.scale.set(rW,rH,1)}}
   }else{
-   const cell=cells[i],tx=cell.cx-W/2,ty=H/2-cell.cy,order=[0,1,3,2,4][i],delay=order/3*.45,tq=reduced||gp>=1?1:clamp((gp-delay)/.5),e=eo(tq);
+   const cell=cells[i],tx=cell.cx-W/2+pan,ty=H/2-cell.cy,delay=i/Math.max(1,WORKS.length-1)*.45,tq=reduced||gp>=1?1:clamp((gp-delay)/.5),e=eo(tq);
    const f=FROM[i],bob=reduced?0:1;
    /* the pause: each card floats loosely spread around its cell, drifting, before it spins and locks */
    let sx=tx*1.35+(i%2?1:-1)*W*.03+Math.sin(tt*.8+i*1.7)*14*u*bob,sy=ty*1.4+(i<2?1:-1)*H*.02+Math.cos(tt*.65+i*2.3)*12*u*bob;
@@ -397,8 +439,8 @@ settled=tq>=1;
  renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
-POSTER.onload=()=>{const t=textures[0],c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);DRAW[0](c);t.needsUpdate=true};
-POSTER2.onload=()=>{const t=textures[1],c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);DRAW[1](c);t.needsUpdate=true};
+POSTER.onload=()=>{const t=textures[1],c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);DRAW[1](c);t.needsUpdate=true};
+POSTER2.onload=()=>{const t=textures[2],c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);DRAW[2](c);t.needsUpdate=true};
 (document.fonts?Promise.all([document.fonts.load('400 20px "Geist"'),document.fonts.load('500 20px "Geist"'),document.fonts.load('400 20px "Instrument Serif"')]).catch(()=>{}):Promise.resolve()).then(()=>{textures.forEach((t,i)=>{const c=t.image.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,PW,PH);DRAW[i](c);t.needsUpdate=true});enter()});
 setTimeout(enter,2500);
 {let l=null;try{l=localStorage.getItem("sl-lang")}catch(_){}if(!l)l=/^es\b/i.test(navigator.language||"")?"es":"en";if(l==="es")setLang("es",false)}
