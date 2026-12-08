@@ -122,6 +122,22 @@ html[lang="es"] .sub{width:calc(var(--u)*290)}
 .promo .x{position:absolute;top:calc(var(--edge) + env(safe-area-inset-top,0px));right:max(var(--edge),env(safe-area-inset-right,0px))}
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);transition:opacity .6s .1s,visibility 0s .7s}
 .loader.done{opacity:0;visibility:hidden}
+/* share: a floating button, because the home-screen app has no browser Share button */
+.sharefab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s}
+.sharefab:hover{transform:scale(1.06)}.sharefab:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sharefab svg{width:22px;height:22px}
+.sheet{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:max(5vw,16px);background:color-mix(in srgb,#0d0f11 88%,transparent)}
+.sheet[hidden]{display:none!important}
+.sheet .card{width:min(100%,360px);background:#f4f4f2;color:#1c1f21;border-radius:22px;padding:22px 22px 18px;display:grid;gap:14px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.sheet h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.sheet .qr{width:min(100%,240px);aspect-ratio:1;margin:0 auto;display:block;border-radius:12px;background:#fff}
+.sheet .hint{margin:-6px 0 0;font-size:14px;color:#5b6166}
+.sheet .url{font-weight:600;font-size:16px;color:#1c1f21}
+.sheet .row{display:grid;gap:8px}
+.sheet .row button{height:46px;border-radius:23px;font-size:16px;font-weight:500}
+.sheet .go{background:var(--accent);color:#fff}
+.sheet .ghost{border:1px solid #c9ccce;color:#1c1f21}
+.sheet .row button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -185,6 +201,21 @@ html[lang="es"] .sub{width:calc(var(--u)*290)}
     </div>
     <figcaption><span id="promoN">Field Team Takeoff</span><a class="pill accent" href="#contact" id="promoTalk">Get it for your crew →</a></figcaption>
   </figure>
+</div>
+<button type="button" class="sharefab" id="shareBtn" aria-label="Share this site" title="Share">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+</button>
+<div class="sheet" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareH" hidden>
+  <div class="card">
+    <h3 id="shareH" data-t="shareT">Share SiteLogic</h3>
+    <img class="qr" src="share-qr.png" alt="QR code for sitelogicbuilds.com">
+    <p class="hint"><span data-t="shareScan">Have them point their camera here, or send it:</span><br><span class="url">sitelogicbuilds.com</span></p>
+    <div class="row">
+      <button type="button" class="go" id="shareSend" data-t="shareSend">Send link (AirDrop, text, email)</button>
+      <button type="button" class="ghost" id="shareCopy" data-t="shareCopy">Copy link</button>
+      <button type="button" class="ghost" id="shareClose" data-t="close2">Close</button>
+    </div>
+  </div>
 </div>
 <div class="spacer" id="spacer"></div>
 
@@ -347,7 +378,7 @@ const TXT={es:{meet:"▶ Conózcanos",talk:"Hablemos",work:"Proyectos",sub:"Herr
  svcT:"Lo que creamos:",svc0:"→ Cuantificación",svc1:"→ Logística de obra",svc2:"→ Programación",svc3:"→ Seguimiento",svc4:"→ Sitios web",svc5:"→ Tableros",svc6:"→ Consultoría",
  crumb:"Sobre SiteLogic / Nuestro enfoque",crumbP:"Creado por un profesional de la construcción que enseña lectura de planos y cuantificación, para que cada herramienta hable el idioma de su cuadrilla.",
  ph:"El tiempo muerto es dinero.",lead:"Creamos herramientas de flujo de trabajo para los oficios, desde la cuantificación hasta el andén de carga, para que las cuadrillas dediquen menos tiempo al papeleo y más a construir.",
- talkA:"Hablemos →",close:"Cerrar ✕"}};
+ talkA:"Hablemos →",close:"Cerrar ✕",shareT:"Compartir SiteLogic",shareScan:"Que apunten la cámara aquí, o envíelo:",shareSend:"Enviar enlace (AirDrop, mensaje, correo)",shareCopy:"Copiar enlace",close2:"Cerrar"}};
 const HTML={en:{l1:"We <i>build</i>",l2:"Better <i>flow</i>",aria:"We build better flow"},es:{l1:"<i>Creamos</i>",l2:"Mejor <i>flujo</i>",aria:"Creamos mejor flujo"}};
 TXT.en={};document.querySelectorAll("[data-t]").forEach(el=>{TXT.en[el.dataset.t]=el.textContent});
 function setLang(l,save){LANG=l==="es"?"es":"en";document.documentElement.lang=LANG;
@@ -357,6 +388,15 @@ function setLang(l,save){LANG=l==="es"?"es":"en";document.documentElement.lang=L
  redrawCards();if(shown>=0){const k=shown;shown=-1;const h=hovered;hovered=-2;setCap(k);if(h!==k){hovered=h;document.body.style.cursor=h==null?"":"pointer"}}
  if(promo.classList.contains("on")&&langFor&&langFor.langs){const t=promoV.currentTime,pl=!promoV.paused;setVideo(langFor.langs[LANG]);if(pl){const p=promoV.play();if(p)p.catch(()=>{})}}
  if(save){try{localStorage.setItem("sl-lang",LANG)}catch(_){}}}
+/* share sheet: QR to scan in person, the phone's own share menu (AirDrop, Messages, Quick Share), or copy */
+{const SITE="https://sitelogicbuilds.com/",sh=$("shareSheet"),send=$("shareSend"),copy=$("shareCopy");let back=null;
+ if(!navigator.share)send.hidden=true;
+ const open=()=>{back=document.activeElement;sh.hidden=false;(navigator.share?send:copy).focus()},close=()=>{sh.hidden=true;if(back&&back.focus)back.focus()};
+ $("shareBtn").addEventListener("click",open);$("shareClose").addEventListener("click",close);
+ sh.addEventListener("click",e=>{if(e.target===sh)close()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close()});
+ send.addEventListener("click",async()=>{try{await navigator.share({title:"SiteLogic Systems",text:L("Workflow tools for construction trades. Call (385) 463-3391.","Herramientas de flujo de trabajo para la construcción. Llame al (385) 463-3391."),url:SITE})}catch(_){}});
+ copy.addEventListener("click",async()=>{const t=copy.textContent;let ok=false;try{await navigator.clipboard.writeText(SITE);ok=true}catch(_){}
+  copy.textContent=ok?L("Copied ✓","Copiado ✓"):SITE;setTimeout(()=>{copy.textContent=t},2200)});}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.sl,true)));
 function setVideo(v){promo.classList.toggle("tall",!!v.tall);if(!promoV.src.endsWith(v.promo))promoV.src=v.promo;promoV.poster=v.poster;$("promoN").textContent=v.title;$("promoTalk").textContent=v.cta;promo.setAttribute("aria-label",v.title)}
 function openLang(w){langFor=w;promoV.pause();setVideo(w.langs[LANG]||w.langs.en);$("langPick").hidden=true;promo.classList.add("on");$("promoX").focus();try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{})}
