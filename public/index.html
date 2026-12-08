@@ -209,7 +209,7 @@ const sm=t=>t*t*(3-2*t), eo=t=>1-Math.pow(1-t,3);
 const $=id=>document.getElementById(id);
 const spacer=$("spacer"); const SCROLL=TOTAL-S.grid[0];spacer.style.height=(SCROLL+1)*100+"vh";
 /* the hero, the ribbon and the grid play on their own after load; the scroll only takes over from the grid on */
-const AUTO_DELAY=1.4,AUTO_DUR=7.5;
+const AUTO_DELAY=1.4,AUTO_DUR=8.5;
 const blinds=$("blinds"); for(let i=0;i<12;i++){const b=document.createElement("div");b.className="bar";b.style.top=(i/12*100)+"%";b.style.height=`calc(${100/12}% + 1px)`;blinds.appendChild(b)}
 const bars=[...blinds.children];
 $("workBtn").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:reduced?"auto":"smooth"})});
@@ -407,11 +407,12 @@ function frame(now){
   if(!inGrid){
    if(reduced){vis=false}else{
    /* each sheet rides the ribbon, then peels off it and glides straight into its slot in the row */
-   const rp=range(s,S.ribbon),step=rW+gap,head=lerp(rp,sm(rp),.35)*(curveLen+WORKS.length*step+H*.2),d=head-(i+.5)*step,uu=d/curveLen;
-   const cell=cells[i],tx=cell.cx-W/2+pan,ty=H/2-cell.cy,b=clamp((uu-.48)/.42),e=b<.5?4*b*b*b:1-Math.pow(-2*b+2,3)/2;c.e=e;
-   vis=rp>0&&uu>=0;if(vis){const q=clamp(uu),p=curve.getPointAt(q),t=curve.getTangentAt(q);X.copy(t).normalize();Y.copy(UP).addScaledVector(X,-X.y).normalize();Z.crossVectors(X,Y);
+   /* every card makes the same journey, one steady beat after the one before: in along the ribbon, then an easy glide down into its slot */
+   const rp=range(s,S.ribbon),n=WORKS.length,beat=.14,span=1-(n-1)*beat,ti=(rp-i*beat)/span,uu=.05+.6*clamp(ti);
+   const cell=cells[i],tx=cell.cx-W/2+pan,ty=H/2-cell.cy,b=clamp((ti-.38)/.62),e=b*b*b*(b*(b*6-15)+10);c.e=e;
+   vis=ti>0;if(vis){const q=clamp(uu),p=curve.getPointAt(q),t=curve.getTangentAt(q);X.copy(t).normalize();Y.copy(UP).addScaledVector(X,-X.y).normalize();Z.crossVectors(X,Y);
     tmpM.makeBasis(X,Y,Z);c.mesh.quaternion.setFromRotationMatrix(tmpM);if(e>0)c.mesh.quaternion.slerp(QI,e);
-    const lift=Math.sin(Math.PI*e)*H*.06;c.mesh.position.set(lerp(p.x,tx,e),lerp(p.y,ty,e)+lift,lerp(p.z,0,e));c.mesh.scale.set(lerp(rW,cell.w,e),lerp(rH,cell.h,e),1)}
+    const lift=Math.sin(Math.PI*e)*H*.04;c.mesh.position.set(lerp(p.x,tx,e),lerp(p.y,ty,e)+lift,lerp(p.z,0,e));c.mesh.scale.set(lerp(rW,cell.w,e),lerp(rH,cell.h,e),1)}
    m.uOp.value=1}
   }else{
    const cell=cells[i],tx=cell.cx-W/2+pan,ty=H/2-cell.cy;c.e=1;
