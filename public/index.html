@@ -274,6 +274,8 @@ const WORKS=[
   langs:{en:{promo:"sitelogic-promo-music.mp4",poster:"sitelogic-poster.jpg",title:"SiteLogic",cta:"Set it up on your job →"},
          es:{promo:"sitelogic-promo-es-v2.mp4",poster:"sitelogic-poster-es-v2.jpg",title:"SiteLogic",cta:"Configúrelo en su obra →"}},
   es:{title:"SiteLogic",sum:"Un tablero logístico 3D en vivo, creado a partir del plano de obra: los oficios reservan entregas, cierres y maniobras de grúa, el contratista general aprueba y los camiones siguen las rutas de acarreo."}},
+ {slug:"punchlogic",title:"PunchLogic",sum:"A crew time clock: workers clock in with a photo, GPS and a job fence, and foremen turn the day into timesheets by phase code.",
+  es:{title:"PunchLogic",sum:"Un reloj checador para la cuadrilla: los trabajadores marcan entrada con foto, GPS y cerca virtual de la obra, y los capataces convierten el día en hojas de tiempo por código de fase."}},
 ];
 const TOTAL=5.6, S={ribbon:[0.5,2.6],grid:[2.6,3.4],blinds:[4.4,5.0],final:[4.9,5.5],heroOut:[1.5,2.4]};
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -291,7 +293,7 @@ $("talk").addEventListener("click",e=>{e.preventDefault();scrollTo({top:SCROLL*i
 /* ---------- project posters, drawn ---------- */
 const PW=1200,PH=750;const POSTER=new Image();POSTER.src="takeoff-poster.jpg";const POSTER2=new Image();POSTER2.src="sitelogic-poster.jpg";
 const POSTER_ES=new Image();POSTER_ES.src="takeoff-poster-es.jpg";const POSTER2_ES=new Image();POSTER2_ES.src="sitelogic-poster-es-v2.jpg";
-const POSTER_SB=new Image();POSTER_SB.src="sitebalance-poster.jpg";
+const POSTER_SB=new Image();POSTER_SB.src="sitebalance-poster.jpg";const POSTER_PL=new Image();POSTER_PL.src="work-punchlogic.jpg";
 let LANG="en";const L=(en,es)=>LANG==="es"?es:en;
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
 function txt(c,t,x,y,size,col,w=400,f="Geist"){c.font=`${w} ${size}px ${f}, sans-serif`;c.fillStyle=col;c.fillText(t,x,y)}
@@ -308,6 +310,7 @@ const DRAW=[
  c=>{const P2=LANG==="es"&&POSTER2_ES.naturalWidth?POSTER2_ES:POSTER2;if(P2.naturalWidth){c.drawImage(P2,0,0,PW,PH);return}c.fillStyle="#2b3034";c.fillRect(0,0,PW,PH);c.fillStyle="#fff";rr(c,80,160,1040,400,12);c.fill();
   c.strokeStyle="#16181b";c.lineWidth=5;c.strokeRect(200,210,800,250);c.fillStyle="#d9262b88";c.fillRect(520,480,90,34);c.strokeStyle="#1f5fd6";c.setLineDash([22,14]);c.lineWidth=6;c.beginPath();c.moveTo(80,500);c.lineTo(560,497);c.stroke();c.setLineDash([]);
   c.strokeStyle="#d9262b";c.lineWidth=3;c.beginPath();c.arc(640,360,190,0,7);c.stroke();txt(c,"SiteLogic",80,110,52,"#fff",500)},
+ c=>{if(POSTER_PL.naturalWidth){c.drawImage(POSTER_PL,0,0,PW,PH);return}c.fillStyle="#141618";c.fillRect(0,0,PW,PH);c.fillStyle="#e7480d";c.beginPath();c.arc(84,120,14,0,7);c.fill();txt(c,"PunchLogic",112,140,64,"#fff",500);txt(c,L("Crew time clock","Reloj checador"),84,200,26,"#8e959b")},
 ];
 
 /* ---------- three ---------- */
@@ -326,7 +329,7 @@ void main(){vec2 uv=gl_FrontFacing?vUv:vec2(1.-vUv.x,vUv.y);gl_FragColor=vec4(te
 const geo=new THREE.PlaneGeometry(1,1,40,25);
 const CVS=[];const textures=DRAW.map(d=>{const cv=document.createElement("canvas");cv.width=PW;cv.height=PH;d(cv.getContext("2d"));CVS.push(cv);const t=new THREE.CanvasTexture(cv);t.anisotropy=8;return t});
 function redrawCards(){DRAW.forEach((d,i)=>{const c=CVS[i].getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,PW,PH);d(c);textures[i].needsUpdate=true})}
-[POSTER_SB,POSTER,POSTER2,POSTER_ES,POSTER2_ES].forEach(im=>im.addEventListener("load",()=>redrawCards()));
+[POSTER_SB,POSTER_PL,POSTER,POSTER2,POSTER_ES,POSTER2_ES].forEach(im=>im.addEventListener("load",()=>redrawCards()));
 const cards=textures.map((t,i)=>{const m=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,side:THREE.DoubleSide,transparent:true,
  uniforms:{uMap:{value:t},uTime:{value:i*1.7},uWind:{value:0},uHover:{value:0},uTouch:{value:new THREE.Vector2(.5,.5)},uSize:{value:new THREE.Vector2(100,62)},uOp:{value:1}}});
  const mesh=new THREE.Mesh(geo,m);mesh.frustumCulled=false;scene.add(mesh);return {mesh,m,hov:0,i}});
@@ -465,7 +468,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&promo.classList.contains("on
 let promoWait=0;function playPromo(i){if(promoWait||promo.classList.contains("on"))return;if(wild<0)wild=0;if(reduced){openPromo(i);return}promoWait=setTimeout(()=>{promoWait=0;openPromo(i)},1600)}
 addEventListener("click",e=>{if(hovered!=null&&WORKS[hovered].promo&&!promo.classList.contains("on")&&!(e.target instanceof Element&&e.target.closest("a,button,.promo,.works")))playPromo(hovered)});
 $("introBtn").addEventListener("click",e=>{e.preventDefault();playPromo(INTRO)});
-$("capA").addEventListener("click",e=>{e.preventDefault();if(WORKS[shown]?.promo)playPromo(shown);else if(wild<0)wild=0});
+$("capA").addEventListener("click",e=>{e.preventDefault();if(WORKS[shown]?.promo)playPromo(shown);else openWorks()});
 let gridT=0,sv=0,t0=performance.now(),last=t0,hovered=null,shown=-1,prevM=null,ab=0,abx=0;
 const QI=new THREE.Quaternion(),tmpM=new THREE.Matrix4(),X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
 function setCap(i){if(i===hovered)return;hovered=i;document.body.style.cursor=i==null?"":"pointer";
