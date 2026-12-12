@@ -138,9 +138,38 @@ html[lang="es"] .sub{width:calc(var(--u)*290)}
 .sheet .go{background:var(--accent);color:#fff}
 .sheet .ghost{border:1px solid #c9ccce;color:#1c1f21}
 .sheet .row button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* our work: a panel opened from the menu, with the four tools and their real screens */
+.lg{display:inline}.sm{display:none}
+@media(max-width:480px){#ourWorkBtn .lg{display:none}#ourWorkBtn .sm{display:inline}.lang button{font-size:0!important}.lang button::after{content:attr(data-sl);font-size:14px;text-transform:uppercase}}
+.works{position:fixed;inset:0;z-index:94;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;padding:calc(env(safe-area-inset-top,0px) + 96px) max(20px,var(--edge),env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(20px,var(--edge),env(safe-area-inset-left,0px))}
+.works.on{opacity:1;visibility:visible;transition:opacity .35s}
+.works .x{position:fixed;top:calc(var(--edge) + env(safe-area-inset-top,0px));right:max(var(--edge),env(safe-area-inset-right,0px));z-index:2}
+.works .in{max-width:1180px;margin:0 auto}
+.works h2{font-size:clamp(48px,7vw,104px);font-weight:400;line-height:.95;letter-spacing:-.06em}
+.works h2 i{font-family:var(--serif);font-style:normal;font-size:1.1em;letter-spacing:-.03em;color:var(--accent)}
+.works .intro{margin-top:16px;max-width:540px;font-size:17px;line-height:1.3;letter-spacing:-.02em;color:var(--dim)}
+.wgrid{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.wcard{background:color-mix(in srgb,var(--bg2) 55%,var(--bg));border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);border-radius:22px;padding:10px;display:flex;flex-direction:column}
+.wcard .shot{border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:var(--bg2)}
+.wcard .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.wcard .b{padding:18px 10px 10px;display:grid;gap:10px;align-content:start}
+.wcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wcard h3{font-size:28px;font-weight:400;letter-spacing:-.04em}
+.wcard .tag{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:999px;padding:4px 10px;color:var(--dim)}
+.wcard .tag.live{background:var(--accent);border-color:var(--accent);color:#fff}
+.wcard .for{font-size:14px;color:var(--muted);letter-spacing:-.01em}
+.wcard .sum{font-size:16px;line-height:1.35;letter-spacing:-.02em}
+.wcard .feat{list-style:none;display:grid;gap:6px;margin-top:2px;font-size:14px;color:var(--dim)}
+.wcard .feat li{display:flex;gap:10px}.wcard .feat li::before{content:"";flex:none;width:10px;height:2px;margin-top:.62em;background:var(--accent)}
+.wcard .pill{justify-self:start;margin-top:6px;height:40px;font-size:15px}
+.wfoot{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.wfoot p{font-size:18px;letter-spacing:-.03em;color:var(--dim)}
+.wfoot .pill{height:44px;font-size:16px}
 </style>
 </head>
 <body>
+
 
 
 <div class="loader" id="loader"></div>
@@ -153,6 +182,7 @@ html[lang="es"] .sub{width:calc(var(--u)*290)}
   <div class="acts">
     <div class="lang" role="group" aria-label="Language · Idioma"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.8 3.8 9.2s-1.2 6.6-3.8 9.2M12 2.8C9.4 5.4 8.2 8.6 8.2 12s1.2 6.6 3.8 9.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><button type="button" data-sl="en" aria-pressed="true" lang="en">English</button><button type="button" data-sl="es" aria-pressed="false" lang="es">Español</button></div>
     <a class="pill outline" href="#intro" id="introBtn" data-t="meet">▶ Meet us</a>
+    <a class="pill outline" href="#our-work" id="ourWorkBtn"><span class="lg" data-t="ourWork">Our work</span><span class="sm" data-t="ourWorkS">Work</span></a>
     <a class="pill accent" href="#contact" id="talk" data-t="talk">Let’s talk</a>
     <a class="pill inkp" href="#work" id="workBtn" data-t="work">Work</a>
   </div>
@@ -202,6 +232,15 @@ html[lang="es"] .sub{width:calc(var(--u)*290)}
     <figcaption><span id="promoN">Field Team Takeoff</span><a class="pill accent" href="#contact" id="promoTalk">Get it for your crew →</a></figcaption>
   </figure>
 </div>
+<section class="works" id="works" role="dialog" aria-modal="true" aria-labelledby="worksH">
+  <button type="button" class="pill inkp x" id="worksX" data-t="wClose">Close ✕</button>
+  <div class="in">
+    <h2 id="worksH"><span data-t="wH1">Our</span> <i data-t="wH2">work</i></h2>
+    <p class="intro" data-t="wIntro">Four tools built from the field, each shaped around how crews already work.</p>
+    <div class="wgrid" id="wgrid"></div>
+    <div class="wfoot"><p data-t="wFoot">Want one of these on your job, or something built for your crew?</p><a class="pill accent" href="#contact" id="worksTalk" data-t="wTalk">Let’s talk →</a></div>
+  </div>
+</section>
 <button type="button" class="sharefab" id="shareBtn" aria-label="Share this site" title="Share">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
 </button>
@@ -235,8 +274,6 @@ const WORKS=[
   langs:{en:{promo:"sitelogic-promo-music.mp4",poster:"sitelogic-poster.jpg",title:"SiteLogic",cta:"Set it up on your job →"},
          es:{promo:"sitelogic-promo-es-v2.mp4",poster:"sitelogic-poster-es-v2.jpg",title:"SiteLogic",cta:"Configúrelo en su obra →"}},
   es:{title:"SiteLogic",sum:"Un tablero logístico 3D en vivo, creado a partir del plano de obra: los oficios reservan entregas, cierres y maniobras de grúa, el contratista general aprueba y los camiones siguen las rutas de acarreo."}},
- {slug:"delivery-board",title:"Delivery Board",sum:"An internal board for a manufacturer’s delivery schedules and budgets on data center projects.",es:{title:"Tablero de Entregas",sum:"Un tablero interno para los programas de entrega y presupuestos de un fabricante en proyectos de centros de datos."}},
- {slug:"takeoff-course",title:"Bluebeam Takeoff Course",sum:"An AI-taught course that walks foremen through quantity takeoffs in Bluebeam.",es:{title:"Curso de Cuantificación en Bluebeam",sum:"Un curso impartido por IA que guía a los capataces, paso a paso, en la cuantificación de obra con Bluebeam."}}
 ];
 const TOTAL=5.6, S={ribbon:[0.5,2.6],grid:[2.6,3.4],blinds:[4.4,5.0],final:[4.9,5.5],heroOut:[1.5,2.4]};
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -271,18 +308,6 @@ const DRAW=[
  c=>{const P2=LANG==="es"&&POSTER2_ES.naturalWidth?POSTER2_ES:POSTER2;if(P2.naturalWidth){c.drawImage(P2,0,0,PW,PH);return}c.fillStyle="#2b3034";c.fillRect(0,0,PW,PH);c.fillStyle="#fff";rr(c,80,160,1040,400,12);c.fill();
   c.strokeStyle="#16181b";c.lineWidth=5;c.strokeRect(200,210,800,250);c.fillStyle="#d9262b88";c.fillRect(520,480,90,34);c.strokeStyle="#1f5fd6";c.setLineDash([22,14]);c.lineWidth=6;c.beginPath();c.moveTo(80,500);c.lineTo(560,497);c.stroke();c.setLineDash([]);
   c.strokeStyle="#d9262b";c.lineWidth=3;c.beginPath();c.arc(640,360,190,0,7);c.stroke();txt(c,"SiteLogic",80,110,52,"#fff",500)},
- c=>{chrome(c,"#101417","#0a0d0f");txt(c,L("Delivery Board","Tablero de Entregas"),40,118,38,"#fff",500);txt(c,L("Manufacturing division · this month","División de manufactura · este mes"),40,152,19,"#8e959b");
-  [[L("Budget used","Presupuesto usado"),"68%"],[L("Shipments","Envíos"),"42"],[L("On time","A tiempo"),"95%"]].forEach(([a,b],i)=>{c.fillStyle="#1d2327";rr(c,40+i*300,186,280,120,14);c.fill();txt(c,a,64,226,17,"#8e959b");txt(c,b,64+0,284,46,i==0?"#e7480d":"#fff",500);c.translate(300,0)});c.setTransform(1,0,0,1,0,0);
-  c.fillStyle="#1d2327";rr(c,40,186,0,0,0);
-  const rows=LANG==="es"?[["Paneles de contención","Edif. A","4 mar","Enviado"],["Patines modulares","Edif. B","6 mar","Cargando"],["Sistema de muros N2","Edif. A","9 mar","Programado"],["Puertas pasillo caliente","Edif. C","11 mar","Programado"],["Sistema de muros N3","Edif. A","14 mar","En espera"]]:[["Containment panels","Bldg A","Mar 4","Shipped"],["Modular skids","Bldg B","Mar 6","Loading"],["Wall system L2","Bldg A","Mar 9","Scheduled"],["Hot aisle doors","Bldg C","Mar 11","Scheduled"],["Wall system L3","Bldg A","Mar 14","Hold"]];
-  (LANG==="es"?["Artículo","Obra","Fecha","Estado"]:["Item","Site","Date","Status"]).forEach((h,i)=>txt(c,h,40+[0,420,620,820][i],360,16,"#8e959b",500));
-  rows.forEach((r,j)=>{c.fillStyle=j%2?"#14191c":"#192024";c.fillRect(30,380+j*66,1140,60);r.forEach((v,i)=>txt(c,v,40+[0,420,620,820][i],418+j*66,19,i==3&&(v=="Hold"||v=="En espera")?"#e7480d":"#e8e9ea",i==0?500:400))});
-  c.fillStyle="#1d2327";rr(c,960,186,200,120,14);c.fill();c.fillStyle="#e7480d";c.fillRect(980,270,160*0.68,10);c.fillStyle="#3a4247";c.fillRect(980+160*.68,270,160*.32,10);txt(c,L("Q1 budget","Presupuesto T1"),980,226,17,"#8e959b")},
- c=>{c.fillStyle="#0f3a66";c.fillRect(0,0,PW,PH);c.strokeStyle="#ffffff22";for(let x=0;x<PW;x+=30){c.beginPath();c.moveTo(x,0);c.lineTo(x,PH);c.stroke()}for(let y=0;y<PH;y+=30){c.beginPath();c.moveTo(0,y);c.lineTo(PW,y);c.stroke()}
-  if(LANG==="es"){txt(c,"Cuantificación",60,140,58,"#fff",500);txt(c,"en Bluebeam",60,206,58,"#ffffffaa",400)}else{txt(c,"Bluebeam Takeoff",60,140,58,"#fff",500);txt(c,"for Foremen",60,206,58,"#ffffffaa",400)}
-  (LANG==="es"?["1  Lectura del juego de planos","2  Escala y calibración","3  Herramientas lineales y de área","4  Conteos y marcas","5  Exportar cantidades"]:["1  Reading the sheet set","2  Scale and calibration","3  Linear and area tools","4  Counts and markups","5  Exporting quantities"]).forEach((t,i)=>{c.fillStyle=i==2?"#e7480d":"#ffffff14";rr(c,60,262+i*78,460,62,10);c.fill();txt(c,t,84,302+i*78,21,"#fff",i==2?500:400)});
-  c.fillStyle="#0a2a4a";rr(c,600,262,540,380,16);c.fill();c.strokeStyle="#9cc6ff";c.lineWidth=3;c.strokeRect(660,320,420,260);c.beginPath();c.moveTo(870,320);c.lineTo(870,450);c.lineTo(1080,450);c.stroke();
-  c.fillStyle="#e7480d";c.beginPath();c.arc(870,450,44,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.moveTo(857,428);c.lineTo(857,472);c.lineTo(893,450);c.fill()}
 ];
 
 /* ---------- three ---------- */
@@ -341,14 +366,14 @@ addEventListener("resize",resize);resize();
 
 /* ---------- pointer ---------- */
 const mouse={x:-1e4,y:-1e4,in:false,ui:false,touch:false},ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
-function onP(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.in=true;mouse.touch=e.pointerType!=="mouse";mouse.ui=e.target instanceof Element&&!!e.target.closest("a,button")}
+function onP(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.in=true;mouse.touch=e.pointerType!=="mouse";mouse.ui=e.target instanceof Element&&!!e.target.closest("a,button,.works")}
 addEventListener("pointermove",onP,{passive:true});addEventListener("pointerdown",onP,{passive:true});
 document.documentElement.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")mouse.in=false});
 
 /* ---------- pan: once the row has lined up, drag, swipe, wheel or arrows move it left and right ---------- */
 let panReady=false,drag=null,dragMoved=0;
 function inRowBand(y){return Math.abs(y-rowY)<rowH*.6}
-addEventListener("pointerdown",e=>{if(!panReady||promo.classList.contains("on")||(e.target instanceof Element&&e.target.closest("a,button,.promo")))return;if(!inRowBand(e.clientY))return;
+addEventListener("pointerdown",e=>{if(!panReady||promo.classList.contains("on")||(e.target instanceof Element&&e.target.closest("a,button,.promo,.works")))return;if(!inRowBand(e.clientY))return;
  drag={x:e.clientX,p:pan,t:performance.now(),lx:e.clientX,id:e.pointerId};dragMoved=0;panV=0;panTarget=null;document.documentElement.classList.add("dragging")},{passive:true});
 addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;dragMoved=Math.max(dragMoved,Math.abs(dx));
  const now=performance.now(),dtm=Math.max(1,now-drag.t);panV=(e.clientX-drag.lx)/dtm*1000;drag.t=now;drag.lx=e.clientX;
@@ -360,7 +385,7 @@ addEventListener("pointerup",endDrag,{passive:true});addEventListener("pointerca
 addEventListener("click",e=>{if(dragMoved>6){e.stopImmediatePropagation();e.preventDefault();dragMoved=0}},true);
 addEventListener("wheel",e=>{if(!panReady||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;pan=clamp(pan-e.deltaX,-panMax,panMax);panV=0},{passive:true});
 let panTarget=null;function step(d){if(!panReady)return;const k=Math.round((panMax-pan)/cardStep)+d;panTarget=clamp(panMax-k*cardStep,-panMax,panMax);panV=0}
-addEventListener("keydown",e=>{if(promo.classList.contains("on")||!panReady)return;if(e.key==="ArrowLeft"){step(-1)}else if(e.key==="ArrowRight"){step(1)}});
+addEventListener("keydown",e=>{if(promo.classList.contains("on")||works.classList.contains("on")||!panReady)return;if(e.key==="ArrowLeft"){step(-1)}else if(e.key==="ArrowRight"){step(1)}});
 $("panL").addEventListener("click",()=>step(-1));$("panR").addEventListener("click",()=>step(1));
 
 /* ---------- loop ---------- */
@@ -385,7 +410,7 @@ function setLang(l,save){LANG=l==="es"?"es":"en";document.documentElement.lang=L
  document.querySelectorAll("[data-t]").forEach(el=>{const v=TXT[LANG][el.dataset.t];if(v!=null)el.textContent=v});
  $("l1").innerHTML=HTML[LANG].l1;$("l2").innerHTML=HTML[LANG].l2;$("l1").setAttribute("aria-label",HTML[LANG].aria);
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sl===LANG)));
- redrawCards();if(shown>=0){const k=shown;shown=-1;const h=hovered;hovered=-2;setCap(k);if(h!==k){hovered=h;document.body.style.cursor=h==null?"":"pointer"}}
+ redrawCards();renderWorks();if(shown>=0){const k=shown;shown=-1;const h=hovered;hovered=-2;setCap(k);if(h!==k){hovered=h;document.body.style.cursor=h==null?"":"pointer"}}
  if(promo.classList.contains("on")&&langFor&&langFor.langs){const t=promoV.currentTime,pl=!promoV.paused;setVideo(langFor.langs[LANG]);if(pl){const p=promoV.play();if(p)p.catch(()=>{})}}
  if(save){try{localStorage.setItem("sl-lang",LANG)}catch(_){}}}
 /* share sheet: QR to scan in person, the phone's own share menu (AirDrop, Messages, Quick Share), or copy */
@@ -397,6 +422,33 @@ function setLang(l,save){LANG=l==="es"?"es":"en";document.documentElement.lang=L
  send.addEventListener("click",async()=>{try{await navigator.share({title:"SiteLogic Systems",text:L("Workflow tools for construction trades. Call (385) 463-3391.","Herramientas de flujo de trabajo para la construcción. Llame al (385) 463-3391."),url:SITE})}catch(_){}});
  copy.addEventListener("click",async()=>{const t=copy.textContent;let ok=false;try{await navigator.clipboard.writeText(SITE);ok=true}catch(_){}
   copy.textContent=ok?L("Copied ✓","Copiado ✓"):SITE;setTimeout(()=>{copy.textContent=t},2200)});}
+/* our work: the four tools with real screens, in a panel opened from the menu */
+const WK=[
+ {img:"work-sitebalance.jpg",promo:0,cls:"live",
+  en:{n:"SiteBalance",st:"Live",alt:"SiteBalance sign-in screen",f:"For trade contractors running material, tools and rentals on more than one job",s:"A job inventory app for the crew’s phones. Material on hand, supplier invoices, tools and rentals live in one count the whole crew can see.",x:["Count, receive and mark material installed","Scan supplier invoices into the job","Check tools out and in, flag repairs","Call off, return and extend rentals","Keeps saving with no service, then syncs","Each crew member gets their own login"]},
+  es:{n:"SiteBalance",st:"En uso",alt:"Pantalla de inicio de sesión de SiteBalance",f:"Para contratistas de oficios que manejan material, herramientas y rentas en más de una obra",s:"Una app de inventario de obra para los teléfonos de la cuadrilla: material disponible, facturas de proveedores, herramientas y rentas en un solo conteo.",x:["Contar, recibir y marcar material instalado","Escanear facturas de proveedores a la obra","Prestar y recibir herramientas, marcar reparaciones","Pedir, devolver y extender rentas","Sigue guardando sin señal y luego sincroniza","Cada miembro de la cuadrilla tiene su propio acceso"]}},
+ {img:"work-punchlogic.jpg",promo:null,cls:"",
+  en:{n:"PunchLogic",st:"In testing",alt:"PunchLogic sign-in screen",f:"For foremen and their crews, clocking in from the jobsite",s:"A crew time clock. Workers clock in with a photo, and foremen turn the day into timesheets by phase code.",x:["Photo clock-in with GPS and a job fence","Timesheets by phase code, with exports","Pre-task plans, inspections and toolbox talks","Separate access for crew, foremen and admin"]},
+  es:{n:"PunchLogic",st:"En pruebas",alt:"Pantalla de inicio de sesión de PunchLogic",f:"Para capataces y sus cuadrillas, marcando entrada desde la obra",s:"Un reloj checador para la cuadrilla. Los trabajadores marcan entrada con una foto, y los capataces convierten el día en hojas de tiempo por código de fase.",x:["Entrada con foto, GPS y cerca virtual de la obra","Hojas de tiempo por código de fase, con exportación","Planes previos a la tarea, inspecciones y charlas de seguridad","Acceso separado para cuadrilla, capataces y administración"]}},
+ {img:"work-sitelogic.jpg",promo:2,cls:"",
+  en:{n:"SiteLogic",st:"In testing",alt:"SiteLogic Site 3D screen with a road conflict alert and a 3D scan of the site",f:"For general contractors and the trades on their sites",s:"A live 3D logistics board built from the site plan. Trades book deliveries, closures and crane picks, and the GC approves them in one place.",x:["Bookings for deliveries, closures and crane picks","GC sets drive paths, loading zones and cranes","Live 3D view of the site","Each company’s data kept separate"]},
+  es:{n:"SiteLogic",st:"En pruebas",alt:"Pantalla Site 3D de SiteLogic con una alerta de conflicto vial y un escaneo 3D de la obra",f:"Para contratistas generales y los oficios en sus obras",s:"Un tablero logístico 3D en vivo, creado a partir del plano de obra. Los oficios reservan entregas, cierres y maniobras de grúa, y el contratista general las aprueba en un solo lugar.",x:["Reservas de entregas, cierres y maniobras de grúa","El contratista general define rutas, zonas de carga y grúas","Vista 3D en vivo de la obra","Los datos de cada empresa se mantienen separados"]}},
+ {img:"work-takeoff.jpg",promo:1,cls:"",
+  en:{n:"Field Team Takeoff",st:"Prototype",alt:"Field Team Takeoff production screen",f:"For field foremen who take off and track their own work",s:"A field app for foremen that puts quantity takeoffs, production tracking, manpower and materials in one place.",x:["Measure lengths, areas and counts on the plans","Track installed quantities against the takeoff","Plan manpower and materials by area","Export takeoffs to Bluebeam"]},
+  es:{n:"Field Team Takeoff",st:"Prototipo",alt:"Pantalla de producción de Field Team Takeoff",f:"Para capataces de campo que cuantifican y siguen su propio trabajo",s:"Una app de campo para capataces que reúne cuantificación, seguimiento de producción, personal y materiales en un solo lugar.",x:["Medir longitudes, áreas y conteos en los planos","Seguir cantidades instaladas contra la cuantificación","Planear personal y materiales por área","Exportar la cuantificación a Bluebeam"]}}
+];
+const works=$("works"),wgrid=$("wgrid");let worksBack=null;
+Object.assign(TXT.es,{ourWork:"Nuestro trabajo",ourWorkS:"Trabajo",wH1:"Nuestro",wH2:"trabajo",wIntro:"Cuatro herramientas nacidas en la obra, cada una hecha a la manera en que ya trabajan las cuadrillas.",wFoot:"¿Quiere una de estas en su obra, o algo hecho para su cuadrilla?",wTalk:"Hablemos →",wClose:"Cerrar ✕"});
+function renderWorks(){wgrid.innerHTML=WK.map(w=>{const t=w[LANG]||w.en;return `<article class="wcard"><div class="shot"><img src="${w.img}" alt="${t.alt}" loading="lazy" width="1280" height="800"></div><div class="b"><div class="top"><h3>${t.n}</h3><span class="tag ${w.cls}">${t.st}</span></div><p class="for">${t.f}</p><p class="sum">${t.s}</p><ul class="feat">${t.x.map(i=>`<li>${i}</li>`).join("")}</ul>${w.promo!=null?`<button type="button" class="pill outline" data-promo="${w.promo}">${L("▶ Play promo","▶ Ver promo")}</button>`:""}</div></article>`}).join("")}
+renderWorks();
+function openWorks(){worksBack=document.activeElement;works.classList.add("on");works.scrollTop=0;$("worksX").focus()}
+function closeWorks(){works.classList.remove("on");if(location.hash==="#our-work"){try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}if(worksBack&&worksBack.focus)worksBack.focus()}
+$("ourWorkBtn").addEventListener("click",e=>{e.preventDefault();openWorks()});
+$("worksX").addEventListener("click",closeWorks);
+wgrid.addEventListener("click",e=>{const b=e.target.closest("[data-promo]");if(b)openPromo(+b.dataset.promo)});
+$("worksTalk").addEventListener("click",e=>{e.preventDefault();closeWorks();scrollTo({top:SCROLL*innerHeight,behavior:reduced?"auto":"smooth"})});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&works.classList.contains("on")&&!promo.classList.contains("on")&&$("shareSheet").hidden)closeWorks()});
+if(location.hash==="#our-work")openWorks();
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.sl,true)));
 function setVideo(v){promo.classList.toggle("tall",!!v.tall);if(!promoV.src.endsWith(v.promo))promoV.src=v.promo;promoV.poster=v.poster;$("promoN").textContent=v.title;$("promoTalk").textContent=v.cta;promo.setAttribute("aria-label",v.title)}
 function openLang(w){langFor=w;promoV.pause();setVideo(w.langs[LANG]||w.langs.en);$("langPick").hidden=true;promo.classList.add("on");$("promoX").focus();try{promoV.currentTime=0}catch(_){}const p=promoV.play();if(p)p.catch(()=>{})}
@@ -411,7 +463,7 @@ $("promoTalk").addEventListener("click",e=>{e.preventDefault();closePromo();scro
 addEventListener("keydown",e=>{if(e.key==="Escape"&&promo.classList.contains("on"))closePromo()});
 /* a promo first sends the cards wild (the sphere whips up behind the grid), then the video opens at the peak */
 let promoWait=0;function playPromo(i){if(promoWait||promo.classList.contains("on"))return;if(wild<0)wild=0;if(reduced){openPromo(i);return}promoWait=setTimeout(()=>{promoWait=0;openPromo(i)},1600)}
-addEventListener("click",e=>{if(hovered!=null&&WORKS[hovered].promo&&!promo.classList.contains("on")&&!(e.target instanceof Element&&e.target.closest("a,button,.promo")))playPromo(hovered)});
+addEventListener("click",e=>{if(hovered!=null&&WORKS[hovered].promo&&!promo.classList.contains("on")&&!(e.target instanceof Element&&e.target.closest("a,button,.promo,.works")))playPromo(hovered)});
 $("introBtn").addEventListener("click",e=>{e.preventDefault();playPromo(INTRO)});
 $("capA").addEventListener("click",e=>{e.preventDefault();if(WORKS[shown]?.promo)playPromo(shown);else if(wild<0)wild=0});
 let gridT=0,sv=0,t0=performance.now(),last=t0,hovered=null,shown=-1,prevM=null,ab=0,abx=0;
