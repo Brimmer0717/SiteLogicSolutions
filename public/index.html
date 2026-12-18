@@ -215,7 +215,7 @@ html[lang="es"] .sub{width:calc(var(--u)*290)}
     <h2 class="lead"><span class="ph" id="ph" data-t="ph">Downtime is money.</span> <span data-t="lead">We build workflow tools for the trades, from takeoff to the loading dock, so crews spend less time on paperwork and more time building.</span></h2>
     <div class="cta" id="contact">
       <a class="pill accent" href="#contact" data-t="talkA">Let’s talk →</a>
-      <div class="reach"><a href="tel:+13854633391">(385) 463-3391</a><a href="mailto:SiteLogicSolutions@outlook.com">SiteLogicSolutions@outlook.com</a></div>
+      <div class="reach"><a href="tel:+16027077118">(602) 707-7118</a><a href="mailto:SiteLogicSolutions@yahoo.com">SiteLogicSolutions@yahoo.com</a></div>
     </div>
   </section>
 </main>
@@ -422,7 +422,7 @@ function setLang(l,save){LANG=l==="es"?"es":"en";document.documentElement.lang=L
  const open=()=>{back=document.activeElement;sh.hidden=false;(navigator.share?send:copy).focus()},close=()=>{sh.hidden=true;if(back&&back.focus)back.focus()};
  $("shareBtn").addEventListener("click",open);$("shareClose").addEventListener("click",close);
  sh.addEventListener("click",e=>{if(e.target===sh)close()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close()});
- send.addEventListener("click",async()=>{try{await navigator.share({title:"SiteLogic Systems",text:L("Workflow tools for construction trades. Call (385) 463-3391.","Herramientas de flujo de trabajo para la construcción. Llame al (385) 463-3391."),url:SITE})}catch(_){}});
+ send.addEventListener("click",async()=>{try{await navigator.share({title:"SiteLogic Systems",text:L("Workflow tools for construction trades. Call (602) 707-7118.","Herramientas de flujo de trabajo para la construcción. Llame al (602) 707-7118."),url:SITE})}catch(_){}});
  copy.addEventListener("click",async()=>{const t=copy.textContent;let ok=false;try{await navigator.clipboard.writeText(SITE);ok=true}catch(_){}
   copy.textContent=ok?L("Copied ✓","Copiado ✓"):SITE;setTimeout(()=>{copy.textContent=t},2200)});}
 /* our work: the four tools with real screens, in a panel opened from the menu */
