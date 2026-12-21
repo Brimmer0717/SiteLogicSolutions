@@ -516,8 +516,10 @@ function frame(now){
    const st=outAt(i),b=clamp((rp-st)/DUR);
    const e=1-Math.pow(1-b,2.4),cell=cells[i],tx=cell.cx-W/2+pan,ty=H/2-cell.cy;c.e=uu<uOut?0:e;
    vis=rp>0&&uu>=0&&(uu<uOut||b>0);if(vis){const q=Math.min(uu,uOut),p=curve.getPointAt(q),t=curve.getTangentAt(q);X.copy(t).normalize();Y.copy(UP).addScaledVector(X,-X.y).normalize();Z.crossVectors(X,Y);
-    tmpM.makeBasis(X,Y,Z);c.mesh.quaternion.setFromRotationMatrix(tmpM);const ee=c.e;if(ee>0)c.mesh.quaternion.slerp(QI,ee);
-    const lift=Math.sin(Math.PI*ee)*H*.05;c.mesh.position.set(lerp(p.x,tx,ee),lerp(p.y,ty,ee)+lift,lerp(p.z,0,ee));c.mesh.scale.set(lerp(rW,cell.w,ee),lerp(rH,cell.h,ee),1)}
+    tmpM.makeBasis(X,Y,Z);c.mesh.quaternion.setFromRotationMatrix(tmpM);const ee=c.e;
+    /* once a sheet has swept out of the frame it comes back in level, sliding in from the right side straight into its slot */
+    if(uu>=uOut){c.mesh.quaternion.slerp(QI,1);const x0=Math.max(W/2,tx)+cell.w*1.15;c.mesh.position.set(lerp(x0,tx,ee),ty,0);c.mesh.scale.set(cell.w,cell.h,1)}
+    else{c.mesh.position.set(p.x,p.y,p.z);c.mesh.scale.set(rW,rH,1)}}
    m.uOp.value=1}
   }else{
    const cell=cells[i],tx=cell.cx-W/2+pan,ty=H/2-cell.cy;c.e=1;
